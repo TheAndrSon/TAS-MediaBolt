@@ -1,8 +1,9 @@
 # FORK_PLAN — чем наш форк отличается и куда идём
 
-Статус: **этап 0 «Фундамент» выполнен; выбранный вектор — B (Twitch/VK/Shorts) + темы оформления (20.12.2026).**
+Статус: **этап 0 «Фундамент» выполнен; первая часть вектора B (Live UI, структурные имена) + темы оформления выпущены в `v1.3.2.1` (20.12.2026).**
 База: upstream `ArkadyYum/HellDownloader` @ `c1d5bbc` (тег `v1.3.2`, MIT).
 Наш продукт: **MediaBolt** (рабочее имя, меняется через `fork.config.json`), репозиторий `TheAndrSon/HellDownloader`.
+Релиз `v1.3.2.1`: https://github.com/TheAndrSon/HellDownloader/releases/tag/v1.3.2.1 (CI + Release workflow — success, `MediaBolt_Setup.zip`).
 
 ## 1. Отличия от оригинала
 

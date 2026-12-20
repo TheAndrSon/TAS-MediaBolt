@@ -1,9 +1,11 @@
 # HANDOFF
 
 ## Состояние на 20.12.2026
-Этап 0 «Фундамент» + первая часть вектора B (Live UI, структурные имена файлов) + темы оформления — готовы в рабочей копии
-`D:\OpenCode_Projects\HellDownloader` (коммит/пуш — см. ниже). В реальном Chrome расширение ещё не загружалось (нужен
-`node native_host/register.js` + «Load unpacked» вручную).
+Этап 0 «Фундамент» + первая часть вектора B (Live UI, структурные имена файлов) + темы оформления — готовы,
+запушены в `origin/main` (коммит `2db3281`) и выпущены тегом **`v1.3.2.1`**.
+GitHub Actions: CI — success, Release — success; релиз: https://github.com/TheAndrSon/HellDownloader/releases/tag/v1.3.2.1
+(ассет `MediaBolt_Setup.zip`, 145 607 байт). В реальном Chrome расширение ещё не загружалось (нужен
+`node native_host/register.js` + «Load unpacked» вручную, см. шаг 2 ниже).
 
 ## Что сделано
 - Бренд **MediaBolt**: `fork.config.json` (версия `1.3.2.1`, бренд, repo, `hostName=com.mediabolt.downloader`,
@@ -33,11 +35,11 @@
   скачивание с Twitch/VK, реальный live-эфир, автообновление с нашего repo.
 
 ## Следующие шаги (по приоритету)
-1. Закоммитить и запушить в `origin/main`; поставить тег `v1.3.2.1` (запустит release workflow → `MediaBolt_Setup.zip` в GitHub Releases).
-2. Установка для проверки: `node native_host/register.js` → `chrome://extensions` → Load unpacked `C:\Users\Public\MediaBolt\extension`
-   → проверить `Shift+F8`, темы, YouTube Shorts, Twitch (клип/VOD/live), VK. (Нужно явное согласие на register.js — он пишет в HKCU реестр и `C:\Users\Public\MediaBolt`.)
-3. Smoke на реальных ссылках; фиксы по результатам.
-4. Дальше: RU-локализация панели, затем вектор A (попап + очередь + плейлисты).
+1. Установка для проверки (нужно явное согласие: `register.js` пишет в HKCU реестр и `C:\Users\Public\MediaBolt`):
+   `node native_host/register.js` → `chrome://extensions` → Load unpacked `C:\Users\Public\MediaBolt\extension`
+   → проверить `Shift+F8`, темы, YouTube Shorts, Twitch (клип/VOD/live), VK.
+2. Smoke на реальных ссылках; фиксы по результатам.
+3. Дальше: RU-локализация панели, затем вектор A (попап + очередь + плейлисты).
 
 ## Открытые вопросы
 - Утверждаем бренд MediaBolt? Переименовывать ли GitHub-репозиторий в MediaBolt?
