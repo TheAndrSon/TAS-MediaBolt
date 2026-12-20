@@ -32,10 +32,13 @@ function readJson(file) {
 function loadFork() {
   const cfg = readJson(CONFIG_PATH);
   const key = readJson(KEY_PATH);
-  const required = ['brand', 'slug', 'version', 'repo', 'hostName', 'runtimeDir', 'privateDir', 'description', 'hotkeyTitle'];
+  const required = ['brand', 'slug', 'packageBase', 'version', 'repo', 'hostName', 'runtimeDir', 'privateDir', 'description', 'hotkeyTitle'];
   for (const k of required) {
     if (!cfg[k] || typeof cfg[k] !== 'string') throw new Error(`fork.config.json: missing or invalid "${k}"`);
   }
+  if (!/^[A-Za-z0-9_-]+$/.test(cfg.packageBase)) throw new Error(`fork.config.json: packageBase "${cfg.packageBase}" must be ASCII letters/digits/_/- (used in file names)`);
+  if (!/^[A-Za-z0-9_-]+$/.test(cfg.runtimeDir) || !/^[A-Za-z0-9_-]+$/.test(cfg.privateDir)) throw new Error('fork.config.json: runtimeDir/privateDir must be ASCII letters/digits/_/- (no spaces)');
+  if (/^tas\s+tas/i.test(cfg.brand)) throw new Error('fork.config.json: duplicate brand prefix');
   if (!/^\d+(\.\d+){1,3}$/.test(cfg.version)) throw new Error(`fork.config.json: version "${cfg.version}" must be 2-4 dot-separated numbers`);
   if (!/^[A-Za-z0-9_-]+\/[A-Za-z0-9_.-]+$/.test(cfg.repo)) throw new Error(`fork.config.json: repo must look like owner/name`);
   if (!/^[a-z][a-z0-9]*(\.[a-z][a-z0-9_-]*)+$/i.test(cfg.hostName)) throw new Error(`fork.config.json: invalid native host name "${cfg.hostName}"`);
@@ -76,6 +79,7 @@ function buildHostConfig(cfg) {
   const runtime = {
     brand: cfg.brand,
     slug: cfg.slug,
+    packageBase: cfg.packageBase,
     version: cfg.version,
     upstreamVersion: cfg.upstreamVersion || '',
     repo: cfg.repo,

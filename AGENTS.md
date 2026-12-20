@@ -1,15 +1,15 @@
-# MediaBolt (HellDownloader Fork) — карта для агента
+# TAS MediaBolt (HellDownloader Fork) — карта для агента
 
 ## Что это
 Наш форк [ArkadyYum/HellDownloader](https://github.com/ArkadyYum/HellDownloader) (MIT).
-Продукт: **MediaBolt** — MV3-расширение для Chromium + нативный хост на Node.js (yt-dlp + ffmpeg)
+Продукт: **TAS MediaBolt** — MV3-расширение для Chromium + нативный хост на Node.js (yt-dlp + ffmpeg)
 для скачивания видео/аудио с YouTube (включая Shorts), Twitch (клипы/VOD/live), VK и ещё ~1800 сайтов.
 Плюс к оригиналу: свой бренд/ID/апдейтер, без скрытых отправок данных, 5 тем оформления, Live-запись
 и структурные имена файлов.
 
-- Наш репозиторий: https://github.com/TheAndrSon/HellDownloader (`origin`)
+- Наш репозиторий: https://github.com/TheAndrSon/TAS-MediaBolt (`origin`)
 - Upstream: https://github.com/ArkadyYum/HellDownloader (`upstream`)
-- База форка: upstream/main `c1d5bbc` = v1.3.2; наша версия — `1.3.2.1` (см. `fork.config.json`)
+- База форка: upstream/main `c1d5bbc` = v1.3.2; наша версия — `1.3.2.2` (см. `fork.config.json`)
 - План/вектор: `docs/FORK_PLAN.md`; состояние: `.opencode/HANDOFF.md`; архитектура: `docs/PROJECT_GUIDE.md`
 
 ## Старт сессии — читать в этом порядке
@@ -27,10 +27,10 @@
 ## Структура
 - `fork.config.json` — бренд, версия, repo, hostName, каталоги, список тем.
 - `scripts/sync-config.js` — генерирует `extension/config.js`, `native_host/config.js`, `extension/manifest.json`
-  (`--check` — проверка дрейфа, используется в CI). `scripts/package.js` — сборка `MediaBolt_Setup.zip`.
+  (`--check` — проверка дрейфа, используется в CI). `scripts/package.js` — сборка `TASMediaBolt_Setup.zip`.
 - `extension/` — MV3: `background.js`, `content.js` + `content.css` (большие — только grep + точечное чтение),
   `themes.css` (5 тем через `html[data-vc-theme]`), `unclose_shadow.js`, `config.js` и `manifest.json` (генерируются).
-- `native_host/` — `host.js` (native messaging хост), `register.js` (деплой в `C:\Users\Public\MediaBolt` + реестр),
+- `native_host/` — `host.js` (native messaging хост), `register.js` (деплой в `C:\Users\Public\TASMediaBolt` + реестр),
   `save_dialog.ps1`, `ext_key.json`, `config.js` (генерируется).
 - `tests/fork.test.js` — защитные тесты (`node --test`).
 - `.github/workflows/` — `ci.yml` (drift, тесты, zip-артефакт), `release.yml` (релиз по тегу `v*`).
@@ -40,8 +40,8 @@
 - `node scripts/sync-config.js` — перегенерировать конфиги/манифест.
 - `node scripts/sync-config.js --check` — проверить, что генерируемые файлы актуальны.
 - `node --test` — тесты (запускать из корня репо).
-- `node native_host/register.js` — задеплоить рантайм в `C:\Users\Public\MediaBolt` и зарегистрировать хост.
-- `node scripts/package.js` (или `package.bat`) — собрать `MediaBolt_Setup.zip`.
+- `node native_host/register.js` — задеплоить рантайм в `C:\Users\Public\TASMediaBolt` и зарегистрировать хост.
+- `node scripts/package.js` (или `package.bat`) — собрать `TASMediaBolt_Setup.zip`.
 
 ## Правила
 - `extension/content.js`, `extension/content.css`, `native_host/host.js` целиком не читать — grep + offset/limit.

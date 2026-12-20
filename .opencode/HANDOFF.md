@@ -1,48 +1,55 @@
 # HANDOFF
 
-## Состояние на 20.12.2026
-Этап 0 «Фундамент» + первая часть вектора B (Live UI, структурные имена файлов) + темы оформления — готовы,
-запушены в `origin/main` (коммит `2db3281`) и выпущены тегом **`v1.3.2.1`**.
-GitHub Actions: CI — success, Release — success; релиз: https://github.com/TheAndrSon/HellDownloader/releases/tag/v1.3.2.1
-(ассет `MediaBolt_Setup.zip`, 145 607 байт). В реальном Chrome расширение ещё не загружалось (нужен
-`node native_host/register.js` + «Load unpacked» вручную, см. шаг 2 ниже).
+## Состояние на 20.12.2026 (вечер)
+Бренд утверждён: **TAS MediaBolt**. Репозиторий переименован: `TheAndrSon/TAS-MediaBolt`
+(`https://github.com/TheAndrSon/TAS-MediaBolt`). Версия **1.3.2.2**.
+Локальная папка осталась `D:\OpenCode_Projects\HellDownloader`.
 
-## Что сделано
-- Бренд **MediaBolt**: `fork.config.json` (версия `1.3.2.1`, бренд, repo, `hostName=com.mediabolt.downloader`,
-  `runtimeDir=MediaBolt`, `privateDir=MediaBolt`, список тем) + `scripts/sync-config.js`, который генерирует
+## Что сделано в v1.3.2.2 (ребрендинг + проверка)
+- `fork.config.json`: `brand = "TAS MediaBolt"`, `packageBase = "TASMediaBolt"`, `slug = "tas-mediabolt"`,
+  `version = "1.3.2.2"`, `repo = "TheAndrSon/TAS-MediaBolt"`, `hostName = "com.tasmediabolt.downloader"`,
+  `runtimeDir/privateDir = "TASMediaBolt"`, новое описание/`hotkeyTitle`.
+- `scripts/sync-config.js`: добавлены `packageBase` и валидация ASCII-имён каталогов; перегенерированы
   `extension/config.js`, `native_host/config.js`, `extension/manifest.json`.
-- Новый RSA-ключ расширения: `native_host/ext_key.json` → extension ID `klkffadehoddnkilmnbbmdkadmhnojgc`.
-- `native_host/register.js` переписан под конфиг (свой рантайм/хост/реестр, без легаси `DevilDownload`, manifest не перезаписывает бренд/версию).
-- `native_host/host.js`: пути/бренд/версия/репозиторий из `config.js`; апдейтер только с нашего repo (`CFG.repo`, ветка `CFG.updaterBranch`),
-  синхронизирует `config.js` и `themes.css`; удалены `send_feedback`, вебхук Google Script/Telegram; `get_formats` отдаёт `uploadDate`/`extractor`;
-  имена файлов: `Uploader - Title [YYYY-MM-DD]_[quality].ext`, для live — `[LIVE]`.
-- `extension/background.js`: `importScripts('config.js')`, `HOST_NAME` из конфига, удалён релей `SEND_FEEDBACK`, cookie-комментарий бренда.
-- `extension/content.js`: бренд/ссылки из `CFG`; удалены «Report Bug»/«Donate» и их обработчики; добавлены темы (`applyTheme`, `#vc-theme-select`,
-  `vcThemeV1` в storage), бейдж `● LIVE`, кнопка `● Record LIVE`, `⏹ Stop recording`, передача `uploader/uploadDate/extractor` в `START_DOWNLOAD`.
-- `extension/themes.css` (новый, 45 КБ): 5 тем — `ember`, `ocean`, `violet`, `plastic`, `construction` (токены + общие правила + спец-блоки Plastic/Construction).
-- `install.bat`, `uninstall.bat`, `update_ytdlp.bat`, `package.bat`, `README.txt` — под MediaBolt; `package.bat` → `node scripts/package.js`
-  (zip `MediaBolt_Setup.zip`); `native_host/save_dialog.ps1` — заголовок MediaBolt.
-- `tests/fork.test.js` (7 тестов), `.github/workflows/ci.yml`, `.github/workflows/release.yml`.
-- Документация: `README.md`, `README.ru.md`, `AGENTS.md`, `docs/PROJECT_GUIDE.md`, `docs/FORK_PLAN.md`, этот HANDOFF.
+- `scripts/package.js`: архив теперь `TASMediaBolt_Setup.zip`, staging-папка `TASMediaBolt`.
+- `install.bat`, `uninstall.bat`, `update_ytdlp.bat`: пути `C:\Users\Public\TASMediaBolt`, `%LOCALAPPDATA%\TASMediaBolt`,
+  хост `com.tasmediabolt.downloader`, заголовки TAS MediaBolt.
+- `native_host/save_dialog.ps1`: заголовок `TAS MediaBolt - Save As`.
+- `native_host/host.js`: в имени файла не используем числовой uploader (VK owner id `-127553155`, Twitch clip creator id `32808429`).
+- Удалены устаревшие артефакты upstream: `HellDownloader_Setup.zip`, `.github/FUNDING.yml` (донат автора оригинала),
+  старые промо-ассеты `docs/hero-banner*.png`, `docs/promo-*.webp`, `docs/install-guide*.svg`, `docs/screenshot.jpg`, `docs/demo-cut.jpg`.
+- README/README.ru/README.txt/AGENTS/docs обновлены на TAS MediaBolt, новые URL, версия 1.3.2.2.
 
-## Проверено
-- `node scripts/sync-config.js --check` — up to date (MediaBolt v1.3.2.1, host `com.mediabolt.downloader`, extId `klkffadehoddnkilmnbbmdkadmhnojgc`).
-- `node --test` — 7/7 (drift, версия, идентичность/ключ, host/repo, отсутствие остатков upstream и вебхуков, `node --check` всех JS, темы).
-- `node scripts/package.js` — `MediaBolt_Setup.zip` (142 КБ) собран, состав проверен (extension/* включая themes.css/config.js, native_host/* включая config.js).
-- Визуально (Chrome headless, локальный preview на реальных `content.css` + `themes.css`): все 5 тем отрисованы корректно
-  (скриншот `%TEMP%\opencode\mb_theme_preview\themes.png`), включая попап настроек и селектор темы; Plastic — светлый глянцевый, Construction — жёлто-чёрная «стройка».
-- НЕ проверено вживую: загрузка расширения в Chrome, `register.js` (не запускался, чтобы не менять реестр без явного согласия),
-  скачивание с Twitch/VK, реальный live-эфир, автообновление с нашего repo.
+## Установка и проверки (выполнены)
+- `install.bat` (HD_NO_PAUSE=1): установил yt-dlp 2026.12.12 (23.7 МБ) и FFmpeg (essentials, shared build) в
+  `C:\Users\Public\TASMediaBolt\bin`; `register.js` зарегистрировал хост `com.tasmediabolt.downloader`
+  в HKCU (Chrome/Edge/Brave/Chromium/Yandex/Opera/Vivaldi); рантайм: `C:\Users\Public\TASMediaBolt\` +
+  `extension/` (extension ID `klkffadehoddnkilmnbbmdkadmhnojgc`).
+- Хост через native-messaging stdio (`ping` → `pong`, ytdlpFound/ffmpegFound = true; `get_formats`):
+  - YouTube Shorts `aI-Z-mhBXAE` — ok, 540/480/360/240/144p, uploader `@hannahowo_edit`, uploadDate `20220409`;
+  - Twitch VOD `videos/2928653119` — ok, 1080p60/720p60/480p/360p/160p, uploader `riotgames`, uploadDate `20261114`;
+  - Twitch клип `ninja/clip/BeautifulSolidYamOSkomodo-NXBFNORy-qFIXZ9R` — ok, 1080p60..360p, uploader `32808429` (числовой → отфильтруется в имени);
+  - Twitch live `twitch.tv/riotgames` — корректная ошибка «channel is not currently live» (канал офлайн);
+  - VK `vkvideo.ru/video-127553155_456242961` и `vk.com/video-...` — ok, 1080p/720p/480p/360p/240p/144p, uploadDate `20241125`.
+- E2E в реальном Chromium (Playwright Chromium 1254, `--load-extension=C:\Users\Public\TASMediaBolt\extension`, headless):
+  YouTube Shorts → `Shift+F8` → панель открылась, бренд «TAS MediaBolt», качества от native host
+  (1080p, 720p, 480p, 360p, 240p, 144p, MP3), кнопка `Download (1080 MP4)`; переключение всех 5 тем через
+  реальный `<select>` меняет `data-vc-theme`, фон/границы/градиент кнопки; скриншоты:
+  `%TEMP%\opencode\mb_theme_preview\e2e-youtube-construction.png` и `e2e-youtube-plastic.png`.
+- `node scripts/sync-config.js --check` — up to date (TAS MediaBolt v1.3.2.2, extId `klkffadehoddnkilmnbbmdkadmhnojgc`).
+- `node --test` — 7/7. `node scripts/package.js` — `TASMediaBolt_Setup.zip` (145 754 байт).
+- GitHub Actions (CI + Release) и релиз `v1.3.2.2` — см. `git log`/Releases (проверить после пуша).
 
-## Следующие шаги (по приоритету)
-1. Установка для проверки (нужно явное согласие: `register.js` пишет в HKCU реестр и `C:\Users\Public\MediaBolt`):
-   `node native_host/register.js` → `chrome://extensions` → Load unpacked `C:\Users\Public\MediaBolt\extension`
-   → проверить `Shift+F8`, темы, YouTube Shorts, Twitch (клип/VOD/live), VK.
-2. Smoke на реальных ссылках; фиксы по результатам.
-3. Дальше: RU-локализация панели, затем вектор A (попап + очередь + плейлисты).
+## НЕ проверено
+- Реальное скачивание с нажатием `Download` в браузере (открывается системный диалог «Сохранить как» — блокирует автоматизацию);
+  сам пайплайн yt-dlp+ffmpeg проверен ранее на 3 Shorts (файлы на рабочем столе), host get_formats проверен выше.
+- Приватные/возрастные VK и sub-only Twitch (нужны авторизованные cookies и реальные ссылки).
+- Live-запись на активном эфире (нужен канал, который сейчас в эфире).
+
+## Следующие шаги
+1. Вектор A: попап на иконке (поле URL → качество → скачивание без открытия страницы), очередь загрузок, плейлисты, audio-only.
+2. RU-локализация панели (сейчас подписи на английском; темы и бренд уже наши).
+3. Подтвердить тег/релиз `v1.3.2.2` после пуша (CI/Release), проверить `TASMediaBolt_Setup.zip` в релизе.
 
 ## Открытые вопросы
-- Утверждаем бренд MediaBolt? Переименовывать ли GitHub-репозиторий в MediaBolt?
-- RU-локализация сейчас или после очереди?
-- Эталонные ссылки Twitch (клип, VOD, live-канал) и VK (обычное + приватное видео) для smoke-тестов.
-- Можно ли запустить `node native_host/register.js` (запись в HKCU и `C:\Users\Public\MediaBolt`) для проверки в браузере?
+- RU-локализация: делаем русский единственным языком или переключатель RU/EN в настройках?

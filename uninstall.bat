@@ -1,16 +1,16 @@
 @echo off
 setlocal EnableDelayedExpansion
-title MediaBolt - Uninstaller
+title TAS MediaBolt - Uninstaller
 
 echo ============================================================
-echo   MediaBolt - Uninstaller
+echo   TAS MediaBolt - Uninstaller
 echo ============================================================
 echo.
 
-set "HOST_NAME=com.mediabolt.downloader"
-set "PUB_DIR=%PUBLIC%\MediaBolt"
-if "%PUBLIC%"=="" set "PUB_DIR=C:\Users\Public\MediaBolt"
-set "PRIV_DIR=%LOCALAPPDATA%\MediaBolt"
+set "HOST_NAME=com.tasmediabolt.downloader"
+set "PUB_DIR=%PUBLIC%\TASMediaBolt"
+if "%PUBLIC%"=="" set "PUB_DIR=C:\Users\Public\TASMediaBolt"
+set "PRIV_DIR=%LOCALAPPDATA%\TASMediaBolt"
 
 echo [1/3] Removing Native Messaging Host registry keys...
 reg delete "HKCU\Software\Google\Chrome\NativeMessagingHosts\%HOST_NAME%" /f >nul 2>nul
@@ -34,9 +34,9 @@ if not "%LOCALAPPDATA%"=="" if exist "%PRIV_DIR%" (
 
 echo.
 echo ============================================================
-echo   MediaBolt has been completely removed!
+echo   TAS MediaBolt has been completely removed!
 echo   To remove the extension icon from your browser:
-echo   Open chrome://extensions/ and click "Remove" on MediaBolt.
+echo   Open chrome://extensions/ and click "Remove" on TAS MediaBolt.
 echo ============================================================
 echo.
 pause

@@ -1,54 +1,58 @@
 # FORK_PLAN — чем наш форк отличается и куда идём
 
-Статус: **этап 0 «Фундамент» выполнен; первая часть вектора B (Live UI, структурные имена) + темы оформления выпущены в `v1.3.2.1` (20.12.2026).**
+Статус: **бренд TAS MediaBolt утверждён; v1.3.2.2 — ребрендинг, установка и smoke-тесты выполнены (20.12.2026).**
 База: upstream `ArkadyYum/HellDownloader` @ `c1d5bbc` (тег `v1.3.2`, MIT).
-Наш продукт: **MediaBolt** (рабочее имя, меняется через `fork.config.json`), репозиторий `TheAndrSon/HellDownloader`.
-Релиз `v1.3.2.1`: https://github.com/TheAndrSon/HellDownloader/releases/tag/v1.3.2.1 (CI + Release workflow — success, `MediaBolt_Setup.zip`).
+Наш продукт: **TAS MediaBolt**, репозиторий `TheAndrSon/TAS-MediaBolt` (переименован из HellDownloader; старые ссылки редиректятся).
+Релизы: `v1.3.2.1` (первый выпуск форка) → `v1.3.2.2` (бренд TAS MediaBolt; ассет `TASMediaBolt_Setup.zip`).
 
 ## 1. Отличия от оригинала
 
-### Уже сделано (этап 0 «Фундамент»)
+### Этап 0 «Фундамент» (v1.3.2.1, актуализировано в v1.3.2.2)
 1. **Своя идентичность:** свой RSA-ключ (`native_host/ext_key.json`, extension ID `klkffadehoddnkilmnbbmdkadmhnojgc`),
-   свой native host `com.mediabolt.downloader`, рантайм `C:\Users\Public\MediaBolt`, данные `%LOCALAPPDATA%\MediaBolt`,
-   бренд `MediaBolt` (манифест, панель, установщик, README). Легаси upstream (`DevilDownload`, `vibecoding`) удалены.
+   native host `com.tasmediabolt.downloader`, рантайм `C:\Users\Public\TASMediaBolt`, данные `%LOCALAPPDATA%\TASMediaBolt`,
+   бренд `TAS MediaBolt` (манифест, панель, установщик, README). Легаси upstream (`DevilDownload`, `vibecoding`) удалены.
 2. **Конфиг форка:** `fork.config.json` → `scripts/sync-config.js` → `extension/config.js`, `native_host/config.js`,
-   `extension/manifest.json` (`--check` в тестах и CI). Убраны хардкоды бренда/версии/путей/хоста по коду.
-3. **Один источник версии:** `fork.config.json` → `1.3.2.1` (схема `<upstream>.<N>`); тег релиза `v1.3.2.1`.
-4. **Свой автоапдейтер:** `host.js` берёт `GITHUB_REPO = CFG.repo` (только `TheAndrSon/HellDownloader`) и ветку из конфига;
-   список синхронизируемых файлов расширен (`config.js`, `themes.css`). `yt-dlp`/`ffmpeg` — из официальных источников, как раньше.
-5. **Приватность:** удалены `send_feedback` (Google Script + Telegram), релей `SEND_FEEDBACK` в `background.js`,
-   кнопки «Report Bug»/«Donate», донат-ссылка, `feedback_history.jsonl`; внешних вебхуков в коде нет.
+   `extension/manifest.json` (`--check` в тестах и CI). Поля: brand, slug, packageBase, version, repo, hostName, runtimeDir,
+   privateDir, description, hotkeyTitle, themes, defaultTheme.
+3. **Один источник версии:** `fork.config.json` → сейчас `1.3.2.2` (схема `<upstream>.<N>`); теги `v1.3.2.1`, `v1.3.2.2`.
+4. **Свой автоапдейтер:** `host.js` берёт `GITHUB_REPO = CFG.repo` (`TheAndrSon/TAS-MediaBolt`) и ветку из конфига;
+   синхронизирует `config.js`, `themes.css`; `yt-dlp`/`ffmpeg` — из официальных источников.
+5. **Приватность:** удалены `send_feedback` (Google Script + Telegram), релей `SEND_FEEDBACK`, «Report Bug»/«Donate»,
+   донат-ссылка, `feedback_history.jsonl`; удалён `.github/FUNDING.yml` автора оригинала.
 6. **CI/тесты:** `.github/workflows/ci.yml` (drift-чек, `node --test`, сборка zip, артефакт) и `release.yml`
-   (GitHub Release по тегу `v*`); `tests/fork.test.js` (7 проверок); `scripts/package.js` вместо PowerShell-хардкода в `package.bat`.
-7. **Документация форка:** `README.md`, `README.ru.md`, `README.txt`, `AGENTS.md`, `docs/PROJECT_GUIDE.md`, этот план.
+   (GitHub Release по тегу `v*`); `tests/fork.test.js` (7 проверок); `scripts/package.js` → `TASMediaBolt_Setup.zip`.
+7. **Документация:** `README.md`, `README.ru.md`, `README.txt`, `AGENTS.md`, `docs/PROJECT_GUIDE.md`, этот план; удалены старые промо-ассеты upstream.
+8. **Проверено вживую (20.12.2026):** `install.bat` поставил yt-dlp/ffmpeg в `C:\Users\Public\TASMediaBolt\bin`;
+   native host отвечает `ping`/`get_formats` для YouTube Shorts, Twitch VOD/клипа, VK; E2E в Chromium с unpacked-расширением:
+   панель по `Shift+F8`, качества от хоста, переключение всех 5 тем. Подробности — `.opencode/HANDOFF.md`.
 
-### Сделано по выбранному вектору (B + визуал)
-8. **5 тем оформления** (`extension/themes.css` + `⚙️ → Theme`, сохраняется в `chrome.storage.local.vcThemeV1`):
+### Вектор B (Twitch / VK / YouTube Shorts) + визуал
+9. **5 тем оформления** (`extension/themes.css` + `⚙️ → Theme`, хранится в `chrome.storage.local.vcThemeV1`):
    - **Ember** — тёмная, красно-зелёные акценты (палитра оригинала);
    - **Ocean** — тёмно-синяя, циан/синие акценты;
    - **Violet** — тёмно-фиолетовая, violet/pink;
    - **Plastic** — светлый глянцевый пластик: блики, выпуклые кнопки, бирюзово-коралловые акценты;
    - **Construction** — «стройка»: бетон/сталь, сигнально-жёлтые акценты, полосатая разметка, трафаретные шрифты.
-   Темы перекрашивают и панель, и маркеры таймлайна/кроп-рамку/тосты. Визуальная проверка — через локальный preview (Chrome headless).
-9. **Live-запись в UI:** бейдж `● LIVE` в шапке, кнопка `● Record LIVE (…)` с красным стилем, `⏹ Stop recording`;
-   определение live — из `get_formats.isLive` + DOM-эвристики (бэкенд-запись live была в upstream, теперь она явная).
-10. **Структурные имена файлов:** `get_formats` отдаёт `uploadDate`/`extractor`; при скачивании —
-    `Uploader - Title [YYYY-MM-DD]_[quality].ext`, для live — `[LIVE]` и дата текущего дня (полезно для Twitch/VK/YouTube).
+   Темы перекрашивают панель, маркеры таймлайна, кроп-рамку, тосты. Превью: `docs/themes-preview.png`.
+10. **Live-запись в UI:** бейдж `● LIVE`, кнопка `● Record LIVE (…)` (красный стиль), `⏹ Stop recording`;
+    live определяется через `get_formats.isLive` + DOM-эвристики.
+11. **Структурные имена файлов:** `get_formats` отдаёт `uploadDate`/`extractor`; при скачивании —
+    `Uploader - Title [YYYY-MM-DD]_[quality].ext`, для live — `[LIVE]` и дата текущего дня; числовые uploader id
+    (VK owner id, Twitch clip creator id) отфильтровываются.
 
-### Что осталось по вектору B (следующие шаги, после проверки на реальных ссылках)
-- Прогнать smoke на реальных ссылках: YouTube Shorts (3 наших), Twitch клип/VOD/live-канал, VK (обычное + приватное/возрастное).
-- Twitch live: проверить поведение `-f b/bv*+ba` на 1080p60/936p60, автостоп при завершении эфира, имена файлов для VOD (upload_date = дата эфира).
-- Sub-only/закрытые Twitch VOD и приватные VK: убедиться, что cookies вкладки подхватываются (механика уже есть в `background.js`).
-- По результатам тестов — точечные фиксы (если что-то отвалится).
+### Осталось по вектору B
+- Проверить реальное скачивание через панель (с системным диалогом «Сохранить как»), включая VOD/клип Twitch и VK.
+- Приватные/возрастные VK, sub-only Twitch — на реальных авторизованных ссылках.
+- Live-запись на активном эфире Twitch (нужен канал в эфире) — проверить автостоп и имя файла `[LIVE]`.
 
-## 2. Следующие векторы (после B)
-- **A. Универсальный попап + очередь:** popup на иконке с полем URL, очередь заданий (прогресс/отмена/повтор/2 параллельно),
-  плейлисты (YouTube, Twitch collections, VK), Audio-only кнопка. Превращает инструмент в самостоятельный загрузчик.
-- **C. Автономный режим:** CLI у `host.js` / tray-приложение без браузера.
-- **D. RU-локализация UI** (сейчас подписи панели на английском; темы — международные названия).
+## 2. Следующие векторы
+- **A. Универсальный попап + очередь:** кнопка на иконке открывает попап с полем URL (скачать с любого сайта, не открывая страницу),
+  выбор качества/аудио, очередь заданий (прогресс/отмена/повтор, сохранение при перезапуске), плейлисты (YouTube, Twitch collections, VK),
+  кнопка «Открыть панель на странице». Нужны: `popup.html/css/js`, новые сообщения `background.js` (popup-канал загрузок),
+  возможно расширение `host.js` для очереди/параллельности (сейчас `activeProc` один).
+- **RU-локализация панели:** подписи/подсказки/статусы на русском (сейчас английские); решить — только RU или переключатель RU/EN.
+- **C. Автономный режим:** CLI у `host.js` / tray-приложение без браузера (низкий приоритет).
 
 ## 3. Открытые вопросы
-1. Бренд **MediaBolt** — утверждаем или меняем? (Смена: `fork.config.json` → `node scripts/sync-config.js`; при смене каталогов/хоста — обновить `install.bat`/`uninstall.bat` и перегенерировать `ext_key` не нужно.)
-2. RU-локализация панели — делаем следующим шагом или после очереди (A)?
-3. Эталонные ссылки для smoke: Twitch (клип, VOD, live-канал), VK (обычное и приватное видео), YouTube Shorts — прислать 2–5 штук.
-4. Нужно ли переименовать сам GitHub-репозиторий форка в `MediaBolt` (сейчас `TheAndrSon/HellDownloader`)?
+1. RU-локализация: русский единственным языком или переключатель RU/EN в настройках?
+2. Нужно ли переименовать локальную папку `D:\OpenCode_Projects\HellDownloader` в `TAS_MediaBolt` (репозиторий уже `TAS-MediaBolt`)?

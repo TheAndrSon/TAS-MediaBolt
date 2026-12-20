@@ -1,15 +1,15 @@
 @echo off
 setlocal EnableDelayedExpansion
 cd /d "%~dp0"
-title MediaBolt - Automatic Installer
+title TAS MediaBolt - Automatic Installer
 
 echo ============================================================
-echo   MediaBolt - Automatic Installer for Windows 10/11
+echo   TAS MediaBolt - Automatic Installer for Windows 10/11
 echo ============================================================
 echo.
 
-set "PUB_DIR=%PUBLIC%\MediaBolt"
-if "%PUBLIC%"=="" set "PUB_DIR=C:\Users\Public\MediaBolt"
+set "PUB_DIR=%PUBLIC%\TASMediaBolt"
+if "%PUBLIC%"=="" set "PUB_DIR=C:\Users\Public\TASMediaBolt"
 if not "%HD_TEST_PUB_DIR%"=="" set "PUB_DIR=%HD_TEST_PUB_DIR%"
 set "BIN_DIR=%PUB_DIR%\bin"
 if not exist "%BIN_DIR%" mkdir "%BIN_DIR%"

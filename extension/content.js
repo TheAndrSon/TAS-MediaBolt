@@ -20,9 +20,9 @@
   const CFG = globalThis.MB_CONFIG || {
     brand: 'MediaBolt',
     version: '1.3.2.1',
-    repoUrl: 'https://github.com/TheAndrSon/HellDownloader',
-    releasesUrl: 'https://github.com/TheAndrSon/HellDownloader/releases/latest',
-    issuesUrl: 'https://github.com/TheAndrSon/HellDownloader/issues',
+    repoUrl: 'https://github.com/TheAndrSon/TAS-MediaBolt',
+    releasesUrl: 'https://github.com/TheAndrSon/TAS-MediaBolt/releases/latest',
+    issuesUrl: 'https://github.com/TheAndrSon/TAS-MediaBolt/issues',
     themes: ['ember', 'ocean', 'violet', 'plastic', 'construction'],
     defaultTheme: 'ember'
   };

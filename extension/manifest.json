@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "MediaBolt",
-  "version": "1.3.2.1",
-  "description": "MediaBolt — video & audio downloader with in-player panel for YouTube, Twitch, VK and 1800+ sites.",
+  "name": "TAS MediaBolt",
+  "version": "1.3.2.2",
+  "description": "TAS MediaBolt — video & audio downloader with in-player panel for YouTube, Twitch, VK and 1800+ sites.",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA32wRj1lp7n+zX65odqczd1sygpw/MI9fnGPESBq2Bzxk7vtvSzc2inTsNuC68hALGOQa6yTH4gR+K+O8YpO6CBOFhCO3ZMYC7Yr4HGwtxiGMhdRCQK+kgO1vZTWzyc9lCNBWmQkX0vR5y/ky5Lu5lwKlXxPkjBnHT6rnk12eA26RphtGu5SDUqZAWNsWg4QttksSbTIeGYB1l4gBY/wwptOqmv08hviZPGedU0TZ5pNvLLqGmkyHUATmzD9lYU81KfqUfYSgNRA/odwimTQGK+hvWNE6S9gGME/huyTI8I4K1qBAR7eSHF4H7wQUeaCNrVEaehFqdXljOIqYGo1+ZQIDAQAB",
   "icons": {
     "16": "icons/icon-16.png",
@@ -10,7 +10,7 @@
     "128": "icons/icon-128.png"
   },
   "action": {
-    "default_title": "MediaBolt (Shift+F8)",
+    "default_title": "TAS MediaBolt (Shift+F8)",
     "default_icon": {
       "16": "icons/icon-16.png",
       "48": "icons/icon-48.png",

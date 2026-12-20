@@ -1,4 +1,4 @@
-// FORK: guard rails for the MediaBolt fork (run: node --test tests)
+// FORK: guard rails for the TAS MediaBolt fork (run: node --test tests)
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -26,7 +26,9 @@ test('version scheme: <upstreamVersion>.<our build>', () => {
 });
 
 test('manifest identity matches fork config and our own RSA key', () => {
+  assert.match(cfg.packageBase, /^[A-Za-z0-9_-]+$/);
   assert.equal(manifest.name, cfg.brand);
+  assert.ok(manifest.description.length <= 132, `manifest description is ${manifest.description.length} chars (Chrome limit 132)`);
   assert.equal(manifest.description, cfg.description);
   assert.equal(manifest.action.default_title, cfg.hotkeyTitle);
   assert.equal(manifest.key, key.keyBase64);
@@ -56,7 +58,8 @@ test('no upstream identity / feedback webhook leftovers in runtime code', () => 
   ];
   const forbidden = [
     'ArkadyYum', 'vibecoding', 'DevilDownload', 'donationalerts', 'yumarkady',
-    'FEEDBACK_WEBHOOK', 'send_feedback', 'SEND_FEEDBACK', 'script.google.com', 'api.telegram.org'
+    'FEEDBACK_WEBHOOK', 'send_feedback', 'SEND_FEEDBACK', 'script.google.com', 'api.telegram.org',
+    'com.mediabolt', 'Public\\MediaBolt', 'LocalAppData\\MediaBolt', 'TheAndrSon/HellDownloader'
   ];
   for (const rel of files) {
     const text = read(rel);

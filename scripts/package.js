@@ -13,7 +13,7 @@ const { spawnSync } = require('child_process');
 
 const cfg = require('../fork.config.json');
 const ROOT = path.resolve(__dirname, '..');
-const zipName = `${cfg.brand}_Setup.zip`;
+const zipName = `${cfg.packageBase}_Setup.zip`;
 const zipPath = path.join(ROOT, zipName);
 
 function copyFile(src, dest) {
@@ -41,7 +41,7 @@ function run(cmd, args, opts = {}) {
 
 function main() {
   const staging = fs.mkdtempSync(path.join(os.tmpdir(), 'mb-package-'));
-  const appDir = path.join(staging, cfg.brand);
+  const appDir = path.join(staging, cfg.packageBase);
   try {
     copyDir(path.join(ROOT, 'extension'), path.join(appDir, 'extension'), new Set(['icon-512.png']));
     for (const f of ['host.js', 'config.js', 'register.js', 'ext_key.json', 'save_dialog.ps1']) {
@@ -55,7 +55,7 @@ function main() {
       const ps = `Compress-Archive -Path '${appDir.replace(/'/g, "''")}' -DestinationPath '${zipPath.replace(/'/g, "''")}' -Force`;
       run('powershell.exe', ['-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-Command', ps]);
     } else {
-      run('zip', ['-r', '-q', zipPath, cfg.brand], { cwd: staging });
+      run('zip', ['-r', '-q', zipPath, cfg.packageBase], { cwd: staging });
     }
     const size = fs.statSync(zipPath).size;
     console.log(`[package] Created ${zipName} (${(size / 1024).toFixed(1)} KB) — ${cfg.brand} v${cfg.version} (upstream ${cfg.upstreamVersion})`);

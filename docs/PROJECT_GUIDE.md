@@ -1,11 +1,11 @@
-# PROJECT_GUIDE — как устроен и как вести проект (MediaBolt)
+# PROJECT_GUIDE — как устроен и как вести проект (TAS MediaBolt)
 
 ## 1. Что это
-**MediaBolt** — форк HellDownloader (MIT): расширение Chromium (Manifest V3) + локальный native host
+**TAS MediaBolt** — форк HellDownloader (MIT): расширение Chromium (Manifest V3) + локальный native host
 на Node.js. Хост запускает `yt-dlp.exe` и `ffmpeg.exe`, расширение даёт UI прямо в плеере.
 
-- База: upstream `ArkadyYum/HellDownloader` @ `c1d5bbc` (v1.3.2); наша версия `1.3.2.1`.
-- Наш репозиторий: `TheAndrSon/HellDownloader` (`origin`), upstream — remote `upstream`.
+- База: upstream `ArkadyYum/HellDownloader` @ `c1d5bbc` (v1.3.2); наша версия `1.3.2.2`.
+- Наш репозиторий: `TheAndrSon/TAS-MediaBolt` (`origin`), upstream — remote `upstream`.
 - ОС: Windows 10/11; браузеры: Chrome, Edge, Brave, Opera/Opera GX, Vivaldi, Yandex, Chromium.
 - Данные бренда/версии/хоста/каталогов/тем: `fork.config.json` + `native_host/ext_key.json`.
 
@@ -20,8 +20,8 @@
 | Контент-скрипт | `extension/content.js`, `content.css`, `themes.css` | Находит `<video>` (iframe, closed Shadow DOM через `chrome.dom.openOrClosedShadowRoot`), рисует панель `#vc-clipper-panel` (Full / Fragment / Shot, качества, Live-запись, Crop, главы, история, настройки, темы) |
 | Service worker | `extension/background.js` | `chrome.webRequest` → копит медиа-URL вкладки, экспорт cookies вкладки (Netscape), `connectNative(HOST_NAME)` (из `MB_CONFIG`), приём файла из loopback и `chrome.downloads.download({saveAs:true})` |
 | Native host | `native_host/host.js` | stdio native messaging (4 байта LE длина + UTF-8 JSON); действия: `ping`, `get_formats`, `download`, `cancel`, `cleanup`, `capture_screenshot`, `save_screenshot`, `copy_image_clipboard`, `get_history`, `clear_history`, `open_file`, `reveal_file`, `get_update_status`, `manual_update`, `set_autoupdate` |
-| Регистратор | `native_host/register.js` | Копирует рантайм в `C:\Users\Public\MediaBolt` (`host.js`, `config.js`, `save_dialog.ps1`, `extension/`, `bin/`), пишет манифест хоста `com.mediabolt.downloader`, ключи реестра HKCU, ACL, bootstrap.js |
-| Установка/сборка | `install.bat`, `uninstall.bat`, `package.bat`, `update_ytdlp.bat`, `scripts/package.js` | Скачивание Node/yt-dlp/ffmpeg с SHA-256, регистрация, сборка `MediaBolt_Setup.zip` |
+| Регистратор | `native_host/register.js` | Копирует рантайм в `C:\Users\Public\TASMediaBolt` (`host.js`, `config.js`, `save_dialog.ps1`, `extension/`, `bin/`), пишет манифест хоста `com.tasmediabolt.downloader`, ключи реестра HKCU, ACL, bootstrap.js |
+| Установка/сборка | `install.bat`, `uninstall.bat`, `package.bat`, `update_ytdlp.bat`, `scripts/package.js` | Скачивание Node/yt-dlp/ffmpeg с SHA-256, регистрация, сборка `TASMediaBolt_Setup.zip` |
 | Тесты/CI | `tests/fork.test.js`, `.github/workflows/{ci,release}.yml` | Защита от дрейфа конфига и остатков upstream; zip-артефакт; GitHub Release по тегу `v*` |
 
 ### Поток данных (упрощённо)
@@ -46,10 +46,10 @@
 
 | Путь | Что |
 |---|---|
-| `C:\Users\Public\MediaBolt\` | рантайм: `host.js`, `config.js`, `bootstrap.js`, `host_launcher.bat`, `save_dialog.ps1`, `extension/`, `bin/` (`yt-dlp.exe`, `ffmpeg.exe`, при необходимости `node.exe`), `temp/`, `debug.log`, `com.mediabolt.downloader.json` |
-| `%LOCALAPPDATA%\MediaBolt\` | пользовательское: `settings.json` (lastSaveDir, hotkey, autoUpdate, availableUpdateVersion), `history.json`, `temp/` (cookies, штампы обновлений) |
-| `HKCU\Software\<Браузер>\NativeMessagingHosts\com.mediabolt.downloader` | регистрация native host (Chrome, Edge, Brave, Chromium, Yandex, Opera, Vivaldi) |
-| `%LOCALAPPDATA%\MediaBolt\temp\last_github_update.txt` | штамп 24-часовой проверки обновлений |
+| `C:\Users\Public\TASMediaBolt\` | рантайм: `host.js`, `config.js`, `bootstrap.js`, `host_launcher.bat`, `save_dialog.ps1`, `extension/`, `bin/` (`yt-dlp.exe`, `ffmpeg.exe`, при необходимости `node.exe`), `temp/`, `debug.log`, `com.tasmediabolt.downloader.json` |
+| `%LOCALAPPDATA%\TASMediaBolt\` | пользовательское: `settings.json` (lastSaveDir, hotkey, autoUpdate, availableUpdateVersion), `history.json`, `temp/` (cookies, штампы обновлений) |
+| `HKCU\Software\<Браузер>\NativeMessagingHosts\com.tasmediabolt.downloader` | регистрация native host (Chrome, Edge, Brave, Chromium, Yandex, Opera, Vivaldi) |
+| `%LOCALAPPDATA%\TASMediaBolt\temp\last_github_update.txt` | штамп 24-часовой проверки обновлений |
 
 Каталоги и имена задаются в `fork.config.json` (`runtimeDir`, `privateDir`, `hostName`) и попадают в `native_host/config.js` / `extension/config.js`.
 Легаси-пути upstream (`HellDownloader`, `DevilDownload`, `vibecoding`) удалены; `tests/fork.test.js` не даст их вернуть.
@@ -65,27 +65,27 @@ node scripts/sync-config.js --check     # должно быть "up to date"
 node --test                              # 7 тестов: drift, версия, идентичность, остатки upstream, node --check, темы
 
 # 3. Применить extension/* и native_host/* в рантайм + перерегистрировать хост:
-node native_host/register.js             # пишет в C:\Users\Public\MediaBolt, реестр HKCU, ACL
-#    затем chrome://extensions → Reload у MediaBolt (или первично "Load unpacked" из C:\Users\Public\MediaBolt\extension)
+node native_host/register.js             # пишет в C:\Users\Public\TASMediaBolt, реестр HKCU, ACL
+#    затем chrome://extensions → Reload у TAS MediaBolt (или первично "Load unpacked" из C:\Users\Public\TASMediaBolt\extension)
 
 # 4. Собрать релизный архив:
-node scripts/package.js                  # MediaBolt_Setup.zip (или package.bat)
+node scripts/package.js                  # TASMediaBolt_Setup.zip (или package.bat)
 ```
 
 - `scripts/sync-config.js` — единственный способ менять `manifest.json`, `extension/config.js`, `native_host/config.js`.
 - `register.js` не перезаписывает бренд/версию в манифесте; он только сверяет `key` с `ext_key.json`, копирует рантайм и регистрирует хост.
-- Логи: `C:\Users\Public\MediaBolt\debug.log` (ротация на 256 КБ при старте).
+- Логи: `C:\Users\Public\TASMediaBolt\debug.log` (ротация на 256 КБ при старте).
 - `bootstrap.js` (в рантайме) подхватывает более свежие `host.js` / `config.js` / `save_dialog.ps1` из исходной папки репозитория при старте хоста — удобно для локальной разработки; у конечного пользователя исходной папки может не быть.
-- CI (`.github/workflows/ci.yml`): `node scripts/sync-config.js --check` → `node --test` → `node scripts/package.js` → артефакт `MediaBolt_Setup.zip`.
-- Release (`.github/workflows/release.yml`): пуш тега `v*` → те же проверки → GitHub Release с `MediaBolt_Setup.zip`.
+- CI (`.github/workflows/ci.yml`): `node scripts/sync-config.js --check` → `node --test` → `node scripts/package.js` → артефакт `TASMediaBolt_Setup.zip`.
+- Release (`.github/workflows/release.yml`): пуш тега `v*` → те же проверки → GitHub Release с `TASMediaBolt_Setup.zip`.
 
 ## 5. Отличия от upstream (сделано на этапе «Фундамент»)
 
 1. **Идентичность:** свой RSA-ключ (`native_host/ext_key.json`) → extension ID `klkffadehoddnkilmnbbmdkadmhnojgc` (не upstream);
-   имя хоста `com.mediabolt.downloader`; рантайм `C:\Users\Public\MediaBolt`; данные `%LOCALAPPDATA%\MediaBolt`; бренд `MediaBolt`.
+   имя хоста `com.tasmediabolt.downloader`; рантайм `C:\Users\Public\TASMediaBolt`; данные `%LOCALAPPDATA%\TASMediaBolt`; бренд `TAS MediaBolt`.
 2. **Конфиг:** `fork.config.json` → `scripts/sync-config.js` → `extension/config.js`, `native_host/config.js`, `manifest.json`.
-3. **Версия:** один источник — `fork.config.json`; схема `1.3.2.1`.
-4. **Апдейтер:** `GITHUB_REPO = CFG.repo` (только `TheAndrSon/HellDownloader`), ветка `CFG.updaterBranch`;
+3. **Версия:** один источник — `fork.config.json`; схема `1.3.2.2`.
+4. **Апдейтер:** `GITHUB_REPO = CFG.repo` (только `TheAndrSon/TAS-MediaBolt`), ветка `CFG.updaterBranch`;
    синхронизирует и новые файлы (`config.js`, `themes.css`). `yt-dlp` обновляется как в upstream — из официальных источников.
 5. **Приватность:** удалены `send_feedback` (вебхук Google Script + Telegram), `SEND_FEEDBACK`-релей в `background.js`,
    UI «Report Bug» / «Donate», донат-ссылка, `feedback_history.jsonl`; в `host.js` больше нет внешних вебхуков.
@@ -94,7 +94,7 @@ node scripts/package.js                  # MediaBolt_Setup.zip (или package.b
 7. **Имена файлов (вектор B):** `get_formats` отдаёт `uploadDate`/`extractor`; `download` формирует
    `Uploader - Title [YYYY-MM-DD]_[quality].ext`, для live — `[LIVE]` и дата текущего дня.
 8. **Темы (визуальное требование):** `extension/themes.css` + селектор в настройках: Ember, Ocean, Violet, Plastic, Construction.
-9. **CI/тесты:** GitHub Actions + `tests/fork.test.js` (`node --test`), сборка `MediaBolt_Setup.zip` перенесена в `scripts/package.js`.
+9. **CI/тесты:** GitHub Actions + `tests/fork.test.js` (`node --test`), сборка `TASMediaBolt_Setup.zip` перенесена в `scripts/package.js`.
 
 ## 6. Грабли и правила
 

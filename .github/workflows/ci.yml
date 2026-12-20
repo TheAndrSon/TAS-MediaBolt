@@ -23,5 +23,5 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
-          name: MediaBolt_Setup
-          path: MediaBolt_Setup.zip
+          name: TASMediaBolt_Setup
+          path: TASMediaBolt_Setup.zip

@@ -2022,7 +2022,11 @@ async function handleMessage(msg) {
     }
     const cleanTitle = sanitizeFileName(rawTitle);
     // FORK: structured file names (uploader - title [date]_[quality].ext) for YouTube / Twitch / VK
-    const rawUploader = sanitizeFileName(String(msg.uploader || '').trim()).slice(0, 48);
+    // Skip numeric-only uploader ids (VK owner id, Twitch clip creator id) — they make ugly file names.
+    const rawUploaderRaw = String(msg.uploader || '').trim();
+    const rawUploader = (/[A-Za-z\u0400-\u04FF]/.test(rawUploaderRaw) && !/^-?\d+$/.test(rawUploaderRaw))
+      ? sanitizeFileName(rawUploaderRaw).slice(0, 48)
+      : '';
     const uploaderTag = rawUploader && rawUploader !== 'video' && !cleanTitle.toLowerCase().startsWith(rawUploader.toLowerCase())
       ? `${rawUploader} - `
       : '';

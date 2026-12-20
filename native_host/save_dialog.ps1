@@ -34,7 +34,7 @@ $owner.Show()
 $owner.Activate()
 
 $dlg = New-Object System.Windows.Forms.SaveFileDialog
-$dlg.Title = 'MediaBolt - Save As'
+$dlg.Title = 'TAS MediaBolt - Save As'
 if ($InitialDir -and (Test-Path -LiteralPath $InitialDir)) {
   $dlg.InitialDirectory = $InitialDir
 }

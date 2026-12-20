@@ -1,13 +1,13 @@
-# MediaBolt
+# TAS MediaBolt
 
 **Universal video & audio downloader with an in-player panel** — for YouTube (incl. Shorts), Twitch (clips, VODs, live), VK Video and 1800+ other sites via yt-dlp + FFmpeg.
 
-> **MediaBolt** is a fork of [HellDownloader](https://github.com/ArkadyYum/HellDownloader) (MIT, by ArkadyYum).
+> **TAS MediaBolt** is a fork of [HellDownloader](https://github.com/ArkadyYum/HellDownloader) (MIT, by ArkadyYum).
 > The original project and its author are not affiliated with this fork. Our branch adds its own brand/identity, own updater,
 > no hidden data reporting, UI themes and Twitch / VK / YouTube Shorts improvements.
 
-- Repository: https://github.com/TheAndrSon/HellDownloader
-- Version: **1.3.2.1** (upstream base: v1.3.2)
+- Repository: https://github.com/TheAndrSon/TAS-MediaBolt
+- Version: **1.3.2.2** (upstream base: v1.3.2)
 - License: MIT (see [`LICENSE`](LICENSE))
 - Russian docs: [`README.ru.md`](README.ru.md)
 
@@ -21,16 +21,16 @@
 - **Structured file names:** `Uploader - Title [YYYY-MM-DD]_[1080p].mp4`, live recordings get `[LIVE]`.
 - **5 UI themes** (`⚙️ → Theme`): **Ember** (dark red — original look), **Ocean** (dark cyan/blue), **Violet** (violet/pink), **Plastic** (glossy light toy-plastic), **Construction** (concrete/steel + hazard yellow, stripes, stencil type).
 
-  ![MediaBolt themes: Ember, Ocean, Violet, Plastic, Construction](docs/themes-preview.png)
+  ![TAS MediaBolt themes: Ember, Ocean, Violet, Plastic, Construction](docs/themes-preview.png)
 
 - **Privacy:** no telemetry, no feedback webhooks/Telegram. Auto-update only from our repository; yt-dlp/FFmpeg update from their official sources.
 - **Chromium browsers on Windows 10/11 x64:** Chrome, Edge, Brave, Opera / Opera GX, Vivaldi, Yandex Browser.
 
 ## Install
 
-1. Download [`MediaBolt_Setup.zip`](https://github.com/TheAndrSon/HellDownloader/releases/latest/download/MediaBolt_Setup.zip) from the latest release and unpack it.
-2. Run `install.bat` — it finds/downloads Node.js, yt-dlp and FFmpeg (SHA-256 verified) into `C:\Users\Public\MediaBolt\bin` and registers native host `com.mediabolt.downloader`.
-3. Open `chrome://extensions/` → enable **Developer mode** → **Load unpacked** → select `C:\Users\Public\MediaBolt\extension`.
+1. Download [`TASMediaBolt_Setup.zip`](https://github.com/TheAndrSon/TAS-MediaBolt/releases/latest/download/TASMediaBolt_Setup.zip) from the latest release and unpack it.
+2. Run `install.bat` — it finds/downloads Node.js, yt-dlp and FFmpeg (SHA-256 verified) into `C:\Users\Public\TASMediaBolt\bin` and registers native host `com.tasmediabolt.downloader`.
+3. Open `chrome://extensions/` → enable **Developer mode** → **Load unpacked** → select `C:\Users\Public\TASMediaBolt\extension`.
 4. Open a video and press `Shift+F8`.
 
 Uninstall: `uninstall.bat` + remove the extension in `chrome://extensions/`.
@@ -42,7 +42,7 @@ node scripts/sync-config.js          # regenerate extension/config.js, native_ho
 node scripts/sync-config.js --check  # drift check (CI)
 node native_host/register.js         # deploy runtime + register native host (local dev)
 node --test                          # node:test guards
-node scripts/package.js              # build MediaBolt_Setup.zip (or package.bat)
+node scripts/package.js              # build TASMediaBolt_Setup.zip (or package.bat)
 ```
 
 - Single source of truth: `fork.config.json` (brand, version, repo, host name, dirs, themes) + `native_host/ext_key.json` (our RSA key / extension ID).

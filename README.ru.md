@@ -1,13 +1,13 @@
-# MediaBolt
+# TAS MediaBolt
 
 **Универсальный загрузчик видео и аудио с панелью прямо в плеере** — для YouTube (включая Shorts), Twitch (клипы, VOD, live), VK Видео и ещё ~1800 сайтов через yt-dlp + FFmpeg.
 
-> **MediaBolt** — форк открытого проекта [HellDownloader](https://github.com/ArkadyYum/HellDownloader) (MIT, автор ArkadyYum).
+> **TAS MediaBolt** — форк открытого проекта [HellDownloader](https://github.com/ArkadyYum/HellDownloader) (MIT, автор ArkadyYum).
 > Оригинал и его авторы не связаны с этим форком. Мы развиваем свою ветку: свой бренд и идентичность, свой автоапдейтер,
 > без скрытых отправок данных, с темами оформления и улучшениями для Twitch / VK / YouTube Shorts.
 
-- Наш репозиторий: https://github.com/TheAndrSon/HellDownloader
-- Версия: **1.3.2.1** (база: upstream v1.3.2)
+- Наш репозиторий: https://github.com/TheAndrSon/TAS-MediaBolt
+- Версия: **1.3.2.2** (база: upstream v1.3.2)
 - Лицензия: MIT (см. [`LICENSE`](LICENSE))
 
 ---
@@ -27,7 +27,7 @@
   - **Plastic** — светлый глянцевый «игрушечный пластик» с бликами, выпуклыми кнопками и бирюзово-коралловыми акцентами;
   - **Construction** — «стройка»: бетонно-стальная панель, сигнально-жёлтые акценты, полосатая разметка, трафаретные шрифты.
 
-![Темы MediaBolt: Ember, Ocean, Violet, Plastic, Construction](docs/themes-preview.png)
+![Темы TAS MediaBolt: Ember, Ocean, Violet, Plastic, Construction](docs/themes-preview.png)
 
 - **Приватность:** нет телеметрии, нет отправки баг-репортов на сторонние вебхуки/Telegram. Автообновление — только из нашего репозитория (`.github`/raw `main`), `yt-dlp`/FFmpeg обновляются из официальных источников.
 - **Все Chromium-браузеры:** Chrome, Edge, Brave, Opera / Opera GX, Vivaldi, Yandex Browser. Windows 10/11 x64.
@@ -36,10 +36,10 @@
 
 ## Установка
 
-1. Скачайте [`MediaBolt_Setup.zip`](https://github.com/TheAndrSon/HellDownloader/releases/latest/download/MediaBolt_Setup.zip) из последнего релиза и распакуйте в любую папку.
-2. Запустите `install.bat` — он проверит/скачает Node.js, yt-dlp и FFmpeg (с проверкой SHA-256) в `C:\Users\Public\MediaBolt\bin` и зарегистрирует native host `com.mediabolt.downloader` для всех Chromium-браузеров.
+1. Скачайте [`TASMediaBolt_Setup.zip`](https://github.com/TheAndrSon/TAS-MediaBolt/releases/latest/download/TASMediaBolt_Setup.zip) из последнего релиза и распакуйте в любую папку.
+2. Запустите `install.bat` — он проверит/скачает Node.js, yt-dlp и FFmpeg (с проверкой SHA-256) в `C:\Users\Public\TASMediaBolt\bin` и зарегистрирует native host `com.tasmediabolt.downloader` для всех Chromium-браузеров.
 3. Откройте `chrome://extensions/` → включите **Режим разработчика** → **Загрузить распакованное расширение** → выберите папку
-   `C:\Users\Public\MediaBolt\extension`.
+   `C:\Users\Public\TASMediaBolt\extension`.
 4. Откройте видео на YouTube/Twitch/VK и нажмите `Shift+F8`.
 
 > Chrome Web Store не публикует расширения для скачивания видео с YouTube/платформ — расширение ставится распакованным, как и оригинал.
@@ -62,7 +62,7 @@ node native_host/register.js
 # 3. Тесты (node:test, без зависимостей):
 node --test
 
-# 4. Сборка релизного архива MediaBolt_Setup.zip:
+# 4. Сборка релизного архива TASMediaBolt_Setup.zip:
 node scripts/package.js              # или package.bat
 ```
 

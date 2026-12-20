@@ -25,5 +25,5 @@ jobs:
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          files: MediaBolt_Setup.zip
+          files: TASMediaBolt_Setup.zip
           generate_release_notes: true
