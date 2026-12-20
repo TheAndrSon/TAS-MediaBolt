@@ -9,8 +9,9 @@ const dns = require('dns');
 const { spawn, execFileSync } = require('child_process');
 
 const hostDir = __dirname;
-const publicSafeDir = path.join(process.env.PUBLIC || 'C:\\Users\\Public', 'HellDownloader');
-const userPrivateDir = path.join(process.env.LOCALAPPDATA || os.homedir(), 'HellDownloader');
+const CFG = require('./config.js');
+const publicSafeDir = path.join(process.env.PUBLIC || 'C:\\Users\\Public', CFG.runtimeDir);
+const userPrivateDir = path.join(process.env.LOCALAPPDATA || os.homedir(), CFG.privateDir);
 const logPath = path.join(hostDir, 'debug.log');
 
 // Rotate debug.log on startup if larger than 256 KB
@@ -30,7 +31,7 @@ function getAsciiTempDir() {
   }
 }
 
-// Private per-user temp folder (%LOCALAPPDATA%\HellDownloader\temp) for sensitive session cookies
+// Private per-user temp folder (%LOCALAPPDATA%\<CFG.privateDir>\temp) for sensitive session cookies
 function getPrivateTempDir() {
   try {
     const privTmp = path.join(userPrivateDir, 'temp');
@@ -88,7 +89,7 @@ process.stdin.on('end', () => {
 });
 
 function findYtDlp() {
-  // Prefer pure-ASCII path in C:\Users\Public\DevilDownload\bin first to avoid any non-ASCII path issues
+  // FORK: always prefer the pure-ASCII runtime dir (C:\Users\Public\<CFG.runtimeDir>\bin) to avoid non-ASCII path issues
   const publicBin = path.join(publicSafeDir, 'bin', 'yt-dlp.exe');
   if (fs.existsSync(publicBin)) return publicBin;
 
@@ -101,9 +102,9 @@ function findYtDlp() {
   return localBin;
 }
 
-// Silent 24h auto-updates from official GitHub repository (can be toggled via the Autoupdate checkbox in the UI)
-const GITHUB_REPO = 'ArkadyYum/HellDownloader';
-const LEGACY_SETTINGS_FILE = path.join(publicSafeDir, 'settings.json');
+// FORK: silent 24h auto-updates come ONLY from our own repository (fork.config.json -> repo/updaterBranch)
+const GITHUB_REPO = CFG.repo;
+const UPDATER_BRANCH = CFG.updaterBranch || 'main';
 const SETTINGS_FILE = path.join(userPrivateDir, 'settings.json');
 const HISTORY_FILE = path.join(userPrivateDir, 'history.json');
 const MAX_HISTORY_ITEMS = 30;
@@ -112,14 +113,6 @@ function readSettingsObject() {
   try {
     if (fs.existsSync(SETTINGS_FILE)) {
       return JSON.parse(fs.readFileSync(SETTINGS_FILE, 'utf8')) || {};
-    }
-    // One-time transparent migration from legacy public settings.json
-    if (fs.existsSync(LEGACY_SETTINGS_FILE)) {
-      const legacy = JSON.parse(fs.readFileSync(LEGACY_SETTINGS_FILE, 'utf8')) || {};
-      fs.mkdirSync(userPrivateDir, { recursive: true });
-      fs.writeFileSync(SETTINGS_FILE, JSON.stringify(legacy, null, 2), 'utf8');
-      try { fs.unlinkSync(LEGACY_SETTINGS_FILE); } catch (_) {}
-      return legacy;
     }
   } catch (_) {}
   return {};
@@ -162,10 +155,10 @@ function getLocalAppVersion() {
   try {
     const localManifestPath = path.join(publicSafeDir, 'extension', 'manifest.json');
     if (fs.existsSync(localManifestPath)) {
-      return JSON.parse(fs.readFileSync(localManifestPath, 'utf8')).version || '1.3.2';
+      return JSON.parse(fs.readFileSync(localManifestPath, 'utf8')).version || CFG.version;
     }
   } catch (_) {}
-  return '1.3.2';
+  return CFG.version;
 }
 
 function compareSemver(a, b) {
@@ -268,7 +261,7 @@ async function maybeAutoUpdateFromGitHub(forceManual = false) {
         return { ok: true, updated: false, version: getLocalAppVersion() };
       }
     }
-    const baseRaw = `https://raw.githubusercontent.com/${GITHUB_REPO}/main`;
+    const baseRaw = `https://raw.githubusercontent.com/${GITHUB_REPO}/${UPDATER_BRANCH}`;
     const remoteManifestStr = await fetchHttpsText(`${baseRaw}/extension/manifest.json`);
     if (!remoteManifestStr) {
       return { ok: false, updated: false, version: getLocalAppVersion(), error: 'Could not reach GitHub' };
@@ -288,16 +281,19 @@ async function maybeAutoUpdateFromGitHub(forceManual = false) {
     if (!autoEnabled && !forceManual) {
       fs.writeFileSync(stampFile, String(now), 'utf8');
       writeSettingsObject({ availableUpdateVersion: remoteVer });
-      logDebug(`New HellDownloader version available on GitHub (${localVer} -> ${remoteVer}); auto-update is off, notifying UI`);
+      logDebug(`New ${CFG.brand} version available on GitHub (${localVer} -> ${remoteVer}); auto-update is off, notifying UI`);
       return { ok: true, updated: false, version: localVer, availableVersion: remoteVer };
     }
 
     const filesToSync = [
       { remote: 'native_host/host.js', local: path.join(publicSafeDir, 'host.js') },
+      { remote: 'native_host/config.js', local: path.join(publicSafeDir, 'config.js') },
       { remote: 'native_host/save_dialog.ps1', local: path.join(publicSafeDir, 'save_dialog.ps1') },
       { remote: 'extension/background.js', local: path.join(publicSafeDir, 'extension', 'background.js') },
+      { remote: 'extension/config.js', local: path.join(publicSafeDir, 'extension', 'config.js') },
       { remote: 'extension/content.js', local: path.join(publicSafeDir, 'extension', 'content.js') },
       { remote: 'extension/content.css', local: path.join(publicSafeDir, 'extension', 'content.css') },
+      { remote: 'extension/themes.css', local: path.join(publicSafeDir, 'extension', 'themes.css') },
       { remote: 'extension/unclose_shadow.js', local: path.join(publicSafeDir, 'extension', 'unclose_shadow.js') },
       { remote: 'extension/manifest.json', local: localManifestPath }
     ];
@@ -315,7 +311,7 @@ async function maybeAutoUpdateFromGitHub(forceManual = false) {
     if (allOk) {
       fs.writeFileSync(stampFile, String(now), 'utf8');
       writeSettingsObject({ availableUpdateVersion: '' });
-      logDebug(`Updated HellDownloader from GitHub (${localVer} -> ${remoteVer})`);
+      logDebug(`Updated ${CFG.brand} from GitHub (${localVer} -> ${remoteVer})`);
       return { ok: true, updated: true, version: remoteVer };
     }
     return { ok: false, updated: false, version: localVer, error: 'Partial download failure' };
@@ -1353,143 +1349,12 @@ async function runDumpJsonWithCookieFallback(ytdlp, ffmpegDir, targetUrl, cookie
   return res;
 }
 
-const FEEDBACK_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbwkPMkhX8mCEWPhgxfpAeJytluBnNJs8-LKDZqEtUSfuvocZKHy9mOZLTEGYJQ7LULB2A/exec';
-const APP_FEEDBACK_TAG = '#HellDownloader';
-
-function getRecentDebugLogSnippet(maxLines = 18) {
-  try {
-    if (!fs.existsSync(logPath)) return 'No debug.log entries';
-    const raw = fs.readFileSync(logPath, 'utf8');
-    const lines = raw
-      .split(/\r?\n/)
-      .filter((l) => l.trim() && !/Received action: (send_feedback|set_autoupdate|cleanup|ping)\b/.test(l))
-      .slice(-maxLines)
-      .map((l) => l.replace(/vc_cookies_[a-z0-9_]+\.txt/gi, 'cookies.txt').slice(0, 320));
-    return lines.join('\n') || 'Empty log';
-  } catch (_) {
-    return 'Could not read debug.log';
-  }
-}
-
-function sendFeedbackViaWebhook(payloadObj, urlStr = FEEDBACK_WEBHOOK_URL, redirectsLeft = 3) {
-  return new Promise((resolve) => {
-    try {
-      const u = new URL(urlStr);
-      const isPost = redirectsLeft === 3;
-      const bodyStr = isPost
-        ? JSON.stringify(typeof payloadObj === 'string' ? { text: payloadObj } : payloadObj)
-        : '';
-      const req = https.request(
-        {
-          hostname: u.hostname,
-          path: u.pathname + u.search,
-          port: 443,
-          family: 4,
-          method: isPost ? 'POST' : 'GET',
-          headers: isPost
-            ? {
-                'Content-Type': 'application/json; charset=utf-8',
-                'Content-Length': Buffer.byteLength(bodyStr, 'utf8')
-              }
-            : {},
-          timeout: 22000
-        },
-        (res) => {
-          if ([301, 302, 303, 307, 308].includes(res.statusCode) && res.headers.location && redirectsLeft > 0) {
-            res.resume();
-            resolve(sendFeedbackViaWebhook(payloadObj, res.headers.location, redirectsLeft - 1));
-            return;
-          }
-          let data = '';
-          res.on('data', (c) => { data += c; });
-          res.on('end', () => {
-            try {
-              resolve(JSON.parse(data));
-            } catch (_) {
-              resolve({ ok: res.statusCode >= 200 && res.statusCode < 300 });
-            }
-          });
-        }
-      );
-      req.on('error', (err) => resolve({ ok: false, description: err.message }));
-      req.on('timeout', () => {
-        req.destroy();
-        resolve({ ok: false, description: 'Feedback webhook timeout' });
-      });
-      if (isPost) req.write(bodyStr, 'utf8');
-      req.end();
-    } catch (err) {
-      resolve({ ok: false, description: err.message });
-    }
-  });
-}
+// FORK: upstream bug-report webhook / Telegram feedback was removed (no hidden network calls).
 
 async function handleMessage(msg) {
   const { action, requestId } = msg;
-  if (!['set_autoupdate', 'get_update_status', 'get_history', 'cleanup', 'ping', 'send_feedback'].includes(action)) {
+  if (!['set_autoupdate', 'get_update_status', 'get_history', 'cleanup', 'ping'].includes(action)) {
     logDebug(`Received action: ${action} for url=${msg.url || ''}, candidates=${(msg.streamCandidates || []).length}`);
-  }
-
-  if (action === 'send_feedback') {
-    try {
-      const logSnippet = getRecentDebugLogSnippet(18);
-      const tagsStr = Array.isArray(msg.tags) && msg.tags.length > 0 ? msg.tags.join(', ') : '';
-      const rangeInfo = msg.mode === 'fragment' ? `Cut Fragment (${msg.startTime} — ${msg.endTime})` : 'Full Video';
-
-      const entry = {
-        timestamp: new Date().toISOString(),
-        app: APP_FEEDBACK_TAG,
-        url: msg.url || msg.pageHref || '',
-        pageHref: msg.pageHref || '',
-        title: msg.title || '',
-        mode: rangeInfo,
-        quality: msg.quality || '',
-        tags: msg.tags || [],
-        comment: msg.comment || '',
-        lastError: msg.lastError || '',
-        logSnippet
-      };
-
-      // Save locally to feedback_history.jsonl so the AI assistant can inspect reports anytime
-      try {
-        const historyFile = path.join(publicSafeDir, 'feedback_history.jsonl');
-        fs.appendFileSync(historyFile, `${JSON.stringify(entry)}\n`, 'utf8');
-      } catch (_) {}
-
-      // Short, clean notification for Telegram (without the debug.log wall; full log is stored in Google Script & feedback_history.jsonl)
-      const lines = [
-        `📦 ${APP_FEEDBACK_TAG} — новый баг-репорт`,
-        `🌐 Ссылка: ${msg.url || msg.pageHref || '—'}`,
-        `🎬 Видео: ${(msg.title || '—').slice(0, 140)}`,
-        `⚙️ Режим: ${rangeInfo} • ${msg.quality || '—'}`
-      ];
-      if (tagsStr) {
-        lines.push(`🏷 Причина: ${tagsStr}`);
-      }
-      if (msg.comment && msg.comment.trim()) {
-        lines.push(`💬 Комментарий: ${msg.comment.trim().slice(0, 500)}`);
-      }
-      if (msg.lastError && msg.lastError.trim()) {
-        lines.push(`❌ Ошибка: ${msg.lastError.trim().slice(0, 220)}`);
-      }
-      lines.push(`🗂 Полный лог сохранён в хранилище скрипта`);
-
-      const shortTelegramText = lines.join('\n').slice(0, 1500);
-      const webhookRes = await sendFeedbackViaWebhook({
-        text: shortTelegramText,
-        fullReport: entry
-      });
-
-      if (webhookRes?.ok) {
-        sendMessage({ requestId, type: 'feedback_result', ok: true });
-      } else {
-        logDebug(`Feedback webhook warning (report saved locally to feedback_history.jsonl): ${webhookRes?.description || webhookRes?.error || 'unknown'}`);
-        sendMessage({ requestId, type: 'feedback_result', ok: true, savedLocally: true });
-      }
-    } catch (err) {
-      sendMessage({ requestId, type: 'feedback_result', ok: false, error: err.message });
-    }
-    return;
   }
 
   if (action === 'set_autoupdate') {
@@ -1827,6 +1692,8 @@ async function handleMessage(msg) {
         ok: true,
         title: resolvedTitle,
         uploader: igUploader,
+        uploadDate: String(info.upload_date || ''),
+        extractor: String(info.extractor_key || info.extractor || ''),
         duration: Number(info.duration) || 0,
         isLive: Boolean(info.is_live),
         qualities,
@@ -2154,11 +2021,26 @@ async function handleMessage(msg) {
       }
     }
     const cleanTitle = sanitizeFileName(rawTitle);
-    const qualityTag = audioOnly ? 'Audio' : `${height}p`;
+    // FORK: structured file names (uploader - title [date]_[quality].ext) for YouTube / Twitch / VK
+    const rawUploader = sanitizeFileName(String(msg.uploader || '').trim()).slice(0, 48);
+    const uploaderTag = rawUploader && rawUploader !== 'video' && !cleanTitle.toLowerCase().startsWith(rawUploader.toLowerCase())
+      ? `${rawUploader} - `
+      : '';
+    const rawDate = String(msg.uploadDate || '').trim();
+    let dateStr = '';
+    if (/^\d{8}$/.test(rawDate)) {
+      dateStr = `${rawDate.slice(0, 4)}-${rawDate.slice(4, 6)}-${rawDate.slice(6, 8)}`;
+    } else if (msg.isLive) {
+      const nowDate = new Date();
+      dateStr = `${nowDate.getFullYear()}-${String(nowDate.getMonth() + 1).padStart(2, '0')}-${String(nowDate.getDate()).padStart(2, '0')}`;
+    }
+    const dateTag = dateStr ? ` [${dateStr}]` : '';
+    const qualityTag = audioOnly ? 'Audio' : (msg.isLive && !isFragment ? 'LIVE' : `${height}p`);
     const rangeTag = isFragment
       ? `_[${formatTimeForFilename(startTime)}-${formatTimeForFilename(endTime)}]`
       : '';
-    const defaultFileName = `${cleanTitle}${rangeTag}_[${qualityTag}].${ext}`;
+    const fileNameStem = `${uploaderTag}${cleanTitle}${dateTag}${rangeTag}`.slice(0, 170);
+    const defaultFileName = `${fileNameStem}_[${qualityTag}].${ext}`;
 
     // Ask the user where to save BEFORE starting download so temporary files stage directly on the target drive
     sendMessage({

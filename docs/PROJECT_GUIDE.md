@@ -1,119 +1,121 @@
-# PROJECT_GUIDE — как устроен и как вести проект
+# PROJECT_GUIDE — как устроен и как вести проект (MediaBolt)
 
 ## 1. Что это
-Форк HellDownloader (MIT). Продукт: расширение Chromium (Manifest V3) + локальный native host
+**MediaBolt** — форк HellDownloader (MIT): расширение Chromium (Manifest V3) + локальный native host
 на Node.js. Хост запускает `yt-dlp.exe` и `ffmpeg.exe`, расширение даёт UI прямо в плеере.
 
-- База: upstream `ArkadyYum/HellDownloader` @ `c1d5bbc` (v1.3.2).
+- База: upstream `ArkadyYum/HellDownloader` @ `c1d5bbc` (v1.3.2); наша версия `1.3.2.1`.
 - Наш репозиторий: `TheAndrSon/HellDownloader` (`origin`), upstream — remote `upstream`.
 - ОС: Windows 10/11; браузеры: Chrome, Edge, Brave, Opera/Opera GX, Vivaldi, Yandex, Chromium.
+- Данные бренда/версии/хоста/каталогов/тем: `fork.config.json` + `native_host/ext_key.json`.
 
 ## 2. Архитектура
 
 | Компонент | Файлы | Роль |
 |---|---|---|
-| Манифест | `extension/manifest.json` | MV3, `nativeMessaging/downloads/webRequest/cookies/storage/tabs/scripting/activeTab`, `host_permissions: <all_urls>`, фиксированный RSA `key` |
-| MAIN-world бридж | `extension/unclose_shadow.js` | читает метаданные плеера YouTube (`getPlayerResponse`, уровни качества) и др. сайтов, кладёт в DOM dataset |
-| Контент-скрипт | `extension/content.js`, `content.css` | находит `<video>` (включая iframe и closed Shadow DOM через `chrome.dom.openOrClosedShadowRoot`), рисует панель `#vc-clipper-panel` (Full / Fragment / Shot, качества, Crop, главы, история, настройки) |
-| Service worker | `extension/background.js` | `chrome.webRequest` → копит медиа-URL вкладки (`.m3u8`, `.mpd`, direct mp4, embed-плееры), экспорт cookies вкладки (Netscape), `connectNative(HOST_NAME)`, приём файла из loopback и `chrome.downloads.download({saveAs:true})` |
-| Native host | `native_host/host.js` | stdio-native-messaging (4 байта LE длина + UTF-8 JSON); `get_formats` (`yt-dlp -J`), `download` (`yt-dlp --newline` + cookies + ffmpeg), `cancel`, `cleanup`, скриншоты, история, апдейтер, feedback |
-| Регистратор | `native_host/register.js`, `save_dialog.ps1`, `ext_key.json` | ключ/ID расширения, копирование рантайма в `C:\Users\Public\HellDownloader`, манифест хоста и ключи реестра HKCU, ACL, вывод инструкции |
-| Установщик/сборка | `install.bat`, `uninstall.bat`, `package.bat`, `update_ytdlp.bat` | скачивание Node/yt-dlp/ffmpeg с SHA-256, регистрация, упаковка zip |
-| Промо/доки | `README.md`, `README.ru.md`, `docs/*` | описание продукта, скриншоты, гайд установки |
+| Конфиг форка | `fork.config.json`, `native_host/ext_key.json` | Источник правды (бренд, версия, repo, hostName, каталоги, темы, RSA-ключ) |
+| Генератор | `scripts/sync-config.js` | Пишет `extension/config.js` (`globalThis.MB_CONFIG`), `native_host/config.js`, `extension/manifest.json`; `--check` для CI |
+| Манифест | `extension/manifest.json` (генерируется) | MV3, permissions: `nativeMessaging/downloads/webRequest/cookies/storage/activeTab/scripting/tabs`, `host_permissions: <all_urls>`, content scripts: `unclose_shadow.js` (MAIN), `config.js` → `content.js` (ISOLATED), CSS: `content.css` → `themes.css` |
+| MAIN-world бридж | `extension/unclose_shadow.js` | Читает метаданные плеера YouTube (`getPlayerResponse`, уровни качества) и др. сайтов, кладёт в DOM dataset |
+| Контент-скрипт | `extension/content.js`, `content.css`, `themes.css` | Находит `<video>` (iframe, closed Shadow DOM через `chrome.dom.openOrClosedShadowRoot`), рисует панель `#vc-clipper-panel` (Full / Fragment / Shot, качества, Live-запись, Crop, главы, история, настройки, темы) |
+| Service worker | `extension/background.js` | `chrome.webRequest` → копит медиа-URL вкладки, экспорт cookies вкладки (Netscape), `connectNative(HOST_NAME)` (из `MB_CONFIG`), приём файла из loopback и `chrome.downloads.download({saveAs:true})` |
+| Native host | `native_host/host.js` | stdio native messaging (4 байта LE длина + UTF-8 JSON); действия: `ping`, `get_formats`, `download`, `cancel`, `cleanup`, `capture_screenshot`, `save_screenshot`, `copy_image_clipboard`, `get_history`, `clear_history`, `open_file`, `reveal_file`, `get_update_status`, `manual_update`, `set_autoupdate` |
+| Регистратор | `native_host/register.js` | Копирует рантайм в `C:\Users\Public\MediaBolt` (`host.js`, `config.js`, `save_dialog.ps1`, `extension/`, `bin/`), пишет манифест хоста `com.mediabolt.downloader`, ключи реестра HKCU, ACL, bootstrap.js |
+| Установка/сборка | `install.bat`, `uninstall.bat`, `package.bat`, `update_ytdlp.bat`, `scripts/package.js` | Скачивание Node/yt-dlp/ffmpeg с SHA-256, регистрация, сборка `MediaBolt_Setup.zip` |
+| Тесты/CI | `tests/fork.test.js`, `.github/workflows/{ci,release}.yml` | Защита от дрейфа конфига и остатков upstream; zip-артефакт; GitHub Release по тегу `v*` |
 
 ### Поток данных (упрощённо)
-1. `content.js` находит видео и по горячей клавише (`Shift+F8`) открывает панель.
+1. `content.js` находит видео и по `Shift+F8` открывает панель; тема применяется через `document.documentElement[data-vc-theme]`.
 2. `content.js` ↔ `background.js` — `chrome.runtime` сообщения; `background.js` ↔ `host.js` — native messaging.
-3. `get_formats`: `host.js` запускает `yt-dlp -J` (с фолбэками: cookies вкладки, локальный прокси/DoH, разные клиенты YouTube) и отдаёт список качеств.
-4. `download`: `host.js` запускает `yt-dlp` с `--newline`, `--ffmpeg-location`, cookies, форматом под сайт (для YouTube — приоритет AVC/MP4), парсит прогресс и шлёт его в extension.
-5. Готовый файл: `host.js` поднимает одноразовый HTTP-сервер на `127.0.0.1` и отдаёт файл в `chrome.downloads.download({saveAs:true})`, либо сохраняет через `save_dialog.ps1` (диалог «Сохранить как»).
-6. `cancel`/`cleanup` убивают процесс и чистят `.part` / `*.hd_tmp_*`.
+3. `GET_FORMATS` → `host.js` запускает `yt-dlp -J` (фолбэки: cookies вкладки, локальный прокси/DoH, разные клиенты YouTube) →
+   ответ `formats_result`: `title`, `uploader`, `uploadDate` (FORK), `extractor` (FORK), `duration`, `isLive`, `qualities`, `chapters`.
+4. `START_DOWNLOAD` (несёт `isLive`, `uploader`, `uploadDate`, `extractor`, cookies, quality, fragment/crop) → `host.js` запускает
+   `yt-dlp` с `--newline`, `--ffmpeg-location`, cookies, форматом под сайт (для YouTube — приоритет AVC/MP4; для live — `-f b/bv*+ba`).
+5. Имя файла (FORK): `Uploader - Title [YYYY-MM-DD]_[1080p].ext`; live — `[LIVE]` вместо качества; фрагменты — `_[start-end]`.
+6. Готовый файл: одноразовый HTTP-сервер `127.0.0.1` → `chrome.downloads.download({saveAs:true})` или `save_dialog.ps1`.
+7. `cancel`/`cleanup` убивают процесс и чистят `.part` / `*.hd_tmp_*`.
 
-### Действия native host (`host.js`)
-`ping`, `get_formats`, `download`, `cancel`, `cleanup`, `capture_screenshot`, `save_screenshot`,
-`copy_image_clipboard`, `get_history`, `clear_history`, `open_file`, `reveal_file`,
-`get_update_status`, `manual_update`, `set_autoupdate`, `send_feedback`.
+### Темы оформления (FORK)
+- Разметка: `<html data-vc-theme="ember|ocean|violet|plastic|construction">` (ставится `applyTheme()` в `content.js`; хранится в `chrome.storage.local.vcThemeV1`).
+- `extension/themes.css` подключается после `content.css`; токены в блоках `html[data-vc-theme="..."]`, общие правила с `!important` перекрывают хардкод upstream.
+- Выбор темы: настройки `⚙️ → Theme` (select `#vc-theme-select`, опции строятся из `CFG.themes`, подписи — `THEME_LABELS` в `content.js`).
+- Новая тема: добавить слаг в `fork.config.json → themes`, блок токенов в `themes.css`, подпись в `THEME_LABELS`, затем `node scripts/sync-config.js`.
+- Эмбер (по умолчанию) воспроизводит палитру оригинала; Plastic и Construction имеют доп. блоки бликов/полос в конце `themes.css`.
 
 ## 3. Где что лежит на машине
 
 | Путь | Что |
 |---|---|
-| `C:\Users\Public\HellDownloader\` | рантайм: `host.js`, `save_dialog.ps1`, `extension/` (копия), `bin/` (`node.exe`, `yt-dlp.exe`, `ffmpeg.exe`), `temp/`, `debug.log`, `com.vibecoding.videoclipper.json`, `host_launcher.bat` |
-| `%LOCALAPPDATA%\HellDownloader\` | пользовательское: `settings.json` (папка сохранения, hotkey, autoUpdate), `history.json`, `temp/` (cookies) |
-| `%LOCALAPPDATA%\HellDownloader\feedback_history.jsonl` | история фидбэков (удалить/отключить в форке) |
-| Реестр `HKCU\Software\<Браузер>\NativeMessagingHosts\com.vibecoding.videoclipper` | регистрация native host |
-| `C:\Users\Public\DevilDownload\extension` | легаси-зеркало (в форке убрать) |
+| `C:\Users\Public\MediaBolt\` | рантайм: `host.js`, `config.js`, `bootstrap.js`, `host_launcher.bat`, `save_dialog.ps1`, `extension/`, `bin/` (`yt-dlp.exe`, `ffmpeg.exe`, при необходимости `node.exe`), `temp/`, `debug.log`, `com.mediabolt.downloader.json` |
+| `%LOCALAPPDATA%\MediaBolt\` | пользовательское: `settings.json` (lastSaveDir, hotkey, autoUpdate, availableUpdateVersion), `history.json`, `temp/` (cookies, штампы обновлений) |
+| `HKCU\Software\<Браузер>\NativeMessagingHosts\com.mediabolt.downloader` | регистрация native host (Chrome, Edge, Brave, Chromium, Yandex, Opera, Vivaldi) |
+| `%LOCALAPPDATA%\MediaBolt\temp\last_github_update.txt` | штамп 24-часовой проверки обновлений |
+
+Каталоги и имена задаются в `fork.config.json` (`runtimeDir`, `privateDir`, `hostName`) и попадают в `native_host/config.js` / `extension/config.js`.
+Легаси-пути upstream (`HellDownloader`, `DevilDownload`, `vibecoding`) удалены; `tests/fork.test.js` не даст их вернуть.
 
 ## 4. Разработка и деплой
 
 ```powershell
-# Применить правки extension/* и native_host/* в рантайм + перерегистрировать хост:
-node native_host/register.js
+# 1. После правки fork.config.json / native_host/ext_key.json:
+node scripts/sync-config.js
+node scripts/sync-config.js --check     # должно быть "up to date"
 
-# Проверка синтаксиса JS без запуска:
-node --check native_host/host.js
-node --check native_host/register.js
-node --check extension/background.js
-node --check extension/content.js
-node --check extension/unclose_shadow.js
+# 2. Проверка синтаксиса/тестов:
+node --test                              # 7 тестов: drift, версия, идентичность, остатки upstream, node --check, темы
 
-# Собрать релизный архив:
-.\package.bat
+# 3. Применить extension/* и native_host/* в рантайм + перерегистрировать хост:
+node native_host/register.js             # пишет в C:\Users\Public\MediaBolt, реестр HKCU, ACL
+#    затем chrome://extensions → Reload у MediaBolt (или первично "Load unpacked" из C:\Users\Public\MediaBolt\extension)
+
+# 4. Собрать релизный архив:
+node scripts/package.js                  # MediaBolt_Setup.zip (или package.bat)
 ```
 
-- Расширение ставится как **распакованное** («Load unpacked») из `C:\Users\Public\HellDownloader\extension`
-  (или из папки `extension` этого репозитория — ID совпадает, т.к. ключ в манифесте фиксированный).
-  После правок: `node native_host/register.js` → `chrome://extensions` → Reload у расширения.
-- `register.js` при каждом запуске перезаписывает в `manifest.json` поля `name`, `description`, `key`
-  (и создаёт манифест, если его нет — с захардкоженной версией `1.3.2`!). Версию и бренд держать
-  в одном месте (этап «Фундамент»).
-- Установка с нуля: `install.bat` (тянет Node/yt-dlp/ffmpeg с проверкой SHA-256) → `register.js` →
-  вручную «Load unpacked» в браузере.
-- Логи: `C:\Users\Public\HellDownloader\debug.log` (ротация на 256 КБ при старте).
+- `scripts/sync-config.js` — единственный способ менять `manifest.json`, `extension/config.js`, `native_host/config.js`.
+- `register.js` не перезаписывает бренд/версию в манифесте; он только сверяет `key` с `ext_key.json`, копирует рантайм и регистрирует хост.
+- Логи: `C:\Users\Public\MediaBolt\debug.log` (ротация на 256 КБ при старте).
+- `bootstrap.js` (в рантайме) подхватывает более свежие `host.js` / `config.js` / `save_dialog.ps1` из исходной папки репозитория при старте хоста — удобно для локальной разработки; у конечного пользователя исходной папки может не быть.
+- CI (`.github/workflows/ci.yml`): `node scripts/sync-config.js --check` → `node --test` → `node scripts/package.js` → артефакт `MediaBolt_Setup.zip`.
+- Release (`.github/workflows/release.yml`): пуш тега `v*` → те же проверки → GitHub Release с `MediaBolt_Setup.zip`.
 
-## 5. Известные грабли (унаследованные от upstream)
+## 5. Отличия от upstream (сделано на этапе «Фундамент»)
 
-1. **Автообновление смотрит на чужой репозиторий.** `host.js`: `GITHUB_REPO = 'ArkadyYum/HellDownloader'`,
-   `maybeAutoUpdateFromGitHub()` раз в 24 ч читает `extension/manifest.json` с
-   `raw.githubusercontent.com/<GITHUB_REPO>/main` и при большей версии перезаписывает 7 файлов
-   (`host.js`, `save_dialog.ps1`, `background.js`, `content.js`, `content.css`, `unclose_shadow.js`,
-   `manifest.json`). В форке обязательно поменять на наш репозиторий (лучше — наши GitHub Releases + SHA-256).
-2. **Версия в трёх местах:** `extension/manifest.json`, шаблон в `register.js` (`'1.3.2'`), fallback в `host.js`.
-3. **Идентичность захардкожена:** имя `HellDownloader`, `C:\Users\Public\HellDownloader`,
-   `%LOCALAPPDATA%\HellDownloader`, хост `com.vibecoding.videoclipper`, фиксированный RSA-ключ
-   `ldaapocpnahcghkpfbdokiphpbicaonk` (в форке свой ключ → свой ID, иначе конфликт с оригиналом).
-4. **Feedback уходит наружу** (`send_feedback` → вебхук/Telegram, токены зашиты в `host.js`).
-   В форке вырезать или сделать явным opt-in.
-5. **`register.js` перезаписывает `name`/`description`/`key` в `manifest.json`** при каждом запуске —
-   после ребрендинга синхронизировать шаблон в `register.js`, иначе бренд откатится.
-6. **`package.bat`** хардкодит `HellDownloader_Setup.zip` и staging-папку `HellDownloader` — переименовать.
-7. **YouTube-специфика:** приоритет форматов `bv*[protocol=https][vcodec^=avc]/…`, `--extractor-args youtube:player_skip=hls`,
-   DoH-прокси и обход «залипшего» системного прокси, клиенты `visionos`/`android` и т.п. — не ломать при рефакторинге.
-8. **Установка расширения только вручную** («Load unpacked») — Chrome не даёт ставить неподписанные
-   unpacked-расширения программно без политик; это ограничение платформы.
-9. **Автообновление unpacked-расширения:** Chrome подхватывает изменённые файлы не сразу —
-   нужен Reload на `chrome://extensions` или перезапуск браузера.
+1. **Идентичность:** свой RSA-ключ (`native_host/ext_key.json`) → extension ID `klkffadehoddnkilmnbbmdkadmhnojgc` (не upstream);
+   имя хоста `com.mediabolt.downloader`; рантайм `C:\Users\Public\MediaBolt`; данные `%LOCALAPPDATA%\MediaBolt`; бренд `MediaBolt`.
+2. **Конфиг:** `fork.config.json` → `scripts/sync-config.js` → `extension/config.js`, `native_host/config.js`, `manifest.json`.
+3. **Версия:** один источник — `fork.config.json`; схема `1.3.2.1`.
+4. **Апдейтер:** `GITHUB_REPO = CFG.repo` (только `TheAndrSon/HellDownloader`), ветка `CFG.updaterBranch`;
+   синхронизирует и новые файлы (`config.js`, `themes.css`). `yt-dlp` обновляется как в upstream — из официальных источников.
+5. **Приватность:** удалены `send_feedback` (вебхук Google Script + Telegram), `SEND_FEEDBACK`-релей в `background.js`,
+   UI «Report Bug» / «Donate», донат-ссылка, `feedback_history.jsonl`; в `host.js` больше нет внешних вебхуков.
+6. **Live-запись (вектор B):** в панели бейдж `● LIVE`, кнопка `● Record LIVE (…)` + красный стиль, кнопка отмены `⏹ Stop recording`
+   (бэкенд-запись live уже была в upstream — теперь она явно видна и понятна в UI).
+7. **Имена файлов (вектор B):** `get_formats` отдаёт `uploadDate`/`extractor`; `download` формирует
+   `Uploader - Title [YYYY-MM-DD]_[quality].ext`, для live — `[LIVE]` и дата текущего дня.
+8. **Темы (визуальное требование):** `extension/themes.css` + селектор в настройках: Ember, Ocean, Violet, Plastic, Construction.
+9. **CI/тесты:** GitHub Actions + `tests/fork.test.js` (`node --test`), сборка `MediaBolt_Setup.zip` перенесена в `scripts/package.js`.
 
-## 6. Правила форка (обязательные)
+## 6. Грабли и правила
 
-- **Версионирование:** `<upstream>.<N>` (напр. `1.3.2.1`), 4 числа в `manifest.json` (Chrome принимает
-  1–4 числовых компонента; `compareSemver` в `host.js` 4 части понимает). Суффиксы вида `-fork.1`
-  в manifest не использовать. Git-теги: `v1.3.2.1`. В release notes: `Upstream base: vX.Y.Z` + наши изменения.
-- **Синхронизация с upstream:** merge тега upstream в наш `main`, конфликты решать в пользу upstream
-  с переносом наших правок; после merge — поднять версию до `X.Y.Z.1` и прогнать smoke-тест.
-- **Минимальный diff в upstream-файлах:** свои вставки помечать `// FORK:`, крупные фичи — отдельными файлами.
-- **Идентичность и URL — только из конфига форка** (см. `docs/FORK_PLAN.md`, этап 0).
-- **Безопасность:** обновления только с нашего репозитория; никаких скрытых сетевых отправок;
-  секреты не коммитить.
+- **Не редактировать вручную** `extension/config.js`, `native_host/config.js`, `extension/manifest.json` — только `fork.config.json` + `node scripts/sync-config.js`.
+- **Upstream-файлы** (`content.js`, `content.css`, `host.js`, `background.js`, etc.) правим точечно, вставки помечаем `// FORK:`.
+- **uBlock/NoScript/смена вёрстки YouTube** могут ломать поиск плеера — это зона upstream-логики `unclose_shadow.js`/`content.js`; не рефакторить без нужды.
+- **YouTube-специфика:** приоритет форматов `bv*[protocol=https][vcodec^=avc]/…`, `--extractor-args youtube:player_skip=hls`,
+  DoH-прокси и обход «залипшего» системного прокси, клиенты `visionos`/`android` — не ломать.
+- **Установка расширения только вручную** («Load unpacked»), Chrome не ставит неподписанные unpacked-расширения программно без политик.
+- **Автообновление unpacked-расширения:** после обновления файлов нужен Reload на `chrome://extensions` или перезапуск браузера.
+- **Синхронизация с upstream:** `git fetch upstream --tags` → merge тега в наш `main` → поднять версию до `X.Y.Z.1` → `sync-config --check` → `node --test` → smoke-тест. Конфликты в `content.js`/`content.css`/`host.js` — ожидаемы; свои правки держать компактными.
+- **Версии:** только `<upstream>.<N>`; суффиксы вида `-fork.1` в manifest не использовать (Chrome принимает только числа; semver-суффикс считается ниже базы).
 
 ## 7. Проверка (smoke-чеклист)
 
-Автотесты появятся на этапе «Фундамент» (`node --test`). Ручной минимум перед релизом:
-1. `node --check` всех JS-файлов.
-2. `node native_host/register.js` → расширение загружается в Chrome без ошибок, `ping` проходит
-   (панель открывается по `Shift+F8` на странице с видео).
-3. YouTube Shorts: список качеств, скачивание, файл с аудио, реальное разрешение совпадает.
-4. Twitch: клип, VOD, live (если фича включена).
-5. VK: обычное видео и приватное/возрастное (с cookies вкладки).
-6. Fragment-вырезка и скриншот (регресс ключевых фич upstream).
-7. Автообновление: подмена версии в нашем `main` → предлагает/ставит обновление (и никогда — с upstream).
+Авто: `node scripts/sync-config.js --check` и `node --test` (7 тестов). Ручной минимум перед релизом:
+1. `node native_host/register.js` → расширение загружается в Chrome без ошибок; по `Shift+F8` панель открывается.
+2. Темы: в `⚙️ → Theme` переключить все 5 — панель и маркеры таймлайна меняют палитру; выбор сохраняется после перезагрузки страницы.
+3. YouTube Shorts: список качеств, скачивание, файл с аудио, имя `Uploader - Title [date]_[quality].mp4` (если метаданные есть).
+4. Twitch: клип, VOD; на live — бейдж `● LIVE`, `● Record LIVE`, запись, `⏹ Stop recording`.
+5. VK: обычное видео и приватное/возрастное (cookies вкладки).
+6. Fragment-вырезка, Crop, Shot — регресс ключевых фич upstream.
+7. Автообновление: bump версии в нашем `main` → «Update»/фоновая установка; в `debug.log` нет обращений к ArkadyYum.
+8. Приватность: в `debug.log`/сетевых запросах нет вебхуков feedback.

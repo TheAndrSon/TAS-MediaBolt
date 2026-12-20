@@ -1,0 +1,1171 @@
+/* ==========================================================================
+   MediaBolt (FORK) — theme pack for the in-player panel.
+   Loaded after content.css (see manifest / scripts/sync-config.js).
+   Theme is selected via <html data-vc-theme="ember|ocean|violet|plastic|construction">.
+   Tokens live in the html[data-vc-theme="..."] blocks; component rules below
+   override upstream's hard-coded dark/red/green palette with !important.
+   ========================================================================== */
+
+/* ------------------------------ EMBER (default, dark red/green) ---------- */
+html[data-vc-theme="ember"] {
+  --scheme: dark;
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --bg: rgba(18, 19, 24, 0.97);
+  --panel-border: 1px solid rgba(255, 255, 255, 0.11);
+  --panel-radius: 16px;
+  --panel-shadow: 0 22px 54px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+  --panel-blur: blur(20px);
+  --fg: #f3f4f6;
+  --fg-strong: #ffffff;
+  --muted: #9ca3af;
+  --faint: #6b7280;
+  --card: rgba(22, 24, 31, 0.99);
+  --card-border: rgba(255, 255, 255, 0.14);
+  --card-shadow: 0 14px 36px rgba(0, 0, 0, 0.78);
+  --card-radius: 12px;
+  --select-bg: #1c1f27;
+  --surface: rgba(255, 255, 255, 0.055);
+  --surface-hover: rgba(255, 255, 255, 0.12);
+  --surface-faint: rgba(255, 255, 255, 0.03);
+  --border: rgba(255, 255, 255, 0.1);
+  --border-hover: rgba(255, 255, 255, 0.24);
+  --drawer: rgba(15, 17, 23, 0.72);
+  --well: rgba(0, 0, 0, 0.45);
+  --well-focus: rgba(0, 0, 0, 0.72);
+  --btn-radius: 9px;
+  --dl-radius: 10px;
+  --tile-radius: 8px;
+  --input-radius: 7px;
+  --pill-radius: 999px;
+  --control-shadow: none;
+  --accent: #ef4444;
+  --accent-2: #dc2626;
+  --accent-grad: linear-gradient(135deg, #ef4444, #dc2626);
+  --accent-border: rgba(248, 113, 113, 0.45);
+  --accent-soft: rgba(239, 68, 68, 0.12);
+  --accent-soft-strong: rgba(239, 68, 68, 0.25);
+  --accent-soft-text: #fecaca;
+  --accent-contrast: #ffffff;
+  --accent-shadow: 0 2px 10px rgba(239, 68, 68, 0.38);
+  --sel-bg: rgba(34, 197, 94, 0.2);
+  --sel-border: rgba(34, 197, 94, 0.8);
+  --sel-border-w: 1px;
+  --sel-shadow: 0 0 10px rgba(34, 197, 94, 0.18);
+  --dl-grad: linear-gradient(135deg, #22c55e, #16a34a);
+  --dl-border: rgba(74, 222, 128, 0.35);
+  --dl-text: #ffffff;
+  --dl-text-shadow: none;
+  --dl-shadow: 0 4px 16px rgba(22, 163, 74, 0.32);
+  --dl-shadow-hover: 0 6px 20px rgba(34, 197, 94, 0.46);
+  --ok: #22c55e;
+  --ok-text: #86efac;
+  --ok-soft: rgba(34, 197, 94, 0.18);
+  --ok-soft-strong: rgba(34, 197, 94, 0.28);
+  --ok-border: rgba(34, 197, 94, 0.45);
+  --ok-glow: rgba(34, 197, 94, 0.7);
+  --danger: #ef4444;
+  --danger-text: #fca5a5;
+  --danger-grad: linear-gradient(135deg, #ef4444, #dc2626);
+  --danger-soft: rgba(239, 68, 68, 0.2);
+  --danger-border: rgba(248, 113, 113, 0.65);
+  --danger-glow: rgba(239, 68, 68, 0.7);
+  --info-soft: rgba(59, 130, 246, 0.16);
+  --info-border: rgba(96, 165, 250, 0.42);
+  --info-text: #93c5fd;
+  --info-soft-hover: rgba(59, 130, 246, 0.28);
+  --info-border-hover: rgba(147, 197, 253, 0.65);
+  --info-glow: rgba(59, 130, 246, 0.28);
+  --purple-soft: rgba(168, 85, 247, 0.22);
+  --purple-text: #d8b4fe;
+  --focus-border: rgba(239, 68, 68, 0.75);
+  --tabs-bg: rgba(255, 255, 255, 0.05);
+  --progress-bg: rgba(255, 255, 255, 0.1);
+  --progress-fill: linear-gradient(90deg, #dc2626, #22c55e);
+  --disabled-bg: #374151;
+  --disabled-text: #9ca3af;
+  --brand-color: #ffffff;
+  --brand-transform: none;
+  --brand-font: inherit;
+  --brand-spacing: 0.15px;
+  --logo-filter: drop-shadow(0 0 5px rgba(239, 68, 68, 0.45));
+  --label-font: inherit;
+  --label-transform: none;
+  --label-spacing: normal;
+  --btn-font: inherit;
+  --btn-transform: none;
+  --btn-spacing: 0.15px;
+  --dot-border: #16181f;
+  --live-badge-bg: rgba(239, 68, 68, 0.2);
+  --live-badge-text: #fecaca;
+  --live-badge-border: rgba(248, 113, 113, 0.55);
+  --live-badge-shadow: 0 0 10px rgba(239, 68, 68, 0.35);
+  --live-grad: linear-gradient(135deg, #ef4444, #b91c1c);
+  --live-border: rgba(248, 113, 113, 0.6);
+  --selection-grad: linear-gradient(90deg, rgba(34, 197, 94, 0.55), rgba(239, 68, 68, 0.55));
+  --marker-border: rgba(34, 197, 94, 0.32);
+  --marker-glow: 0 0 28px 6px rgba(34, 197, 94, 0.18), inset 0 0 24px 2px rgba(34, 197, 94, 0.1);
+}
+
+/* ------------------------------ OCEAN (deep navy, cyan/blue accents) ----- */
+html[data-vc-theme="ocean"] {
+  --scheme: dark;
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --bg: linear-gradient(180deg, rgba(10, 22, 38, 0.98), rgba(8, 15, 28, 0.98));
+  --panel-border: 1px solid rgba(56, 189, 248, 0.28);
+  --panel-radius: 16px;
+  --panel-shadow: 0 22px 54px rgba(0, 8, 20, 0.85), inset 0 0 0 1px rgba(56, 189, 248, 0.1);
+  --panel-blur: blur(18px);
+  --fg: #dbeafe;
+  --fg-strong: #ffffff;
+  --muted: #8aa9c4;
+  --faint: #6483a0;
+  --card: rgba(12, 27, 45, 0.99);
+  --card-border: rgba(56, 189, 248, 0.3);
+  --card-shadow: 0 14px 36px rgba(0, 6, 18, 0.8);
+  --card-radius: 12px;
+  --select-bg: #0f2a45;
+  --surface: rgba(56, 189, 248, 0.08);
+  --surface-hover: rgba(56, 189, 248, 0.18);
+  --surface-faint: rgba(56, 189, 248, 0.05);
+  --border: rgba(56, 189, 248, 0.18);
+  --border-hover: rgba(56, 189, 248, 0.45);
+  --drawer: rgba(5, 14, 26, 0.78);
+  --well: rgba(3, 10, 20, 0.6);
+  --well-focus: rgba(3, 10, 20, 0.85);
+  --btn-radius: 9px;
+  --dl-radius: 10px;
+  --tile-radius: 8px;
+  --input-radius: 7px;
+  --pill-radius: 999px;
+  --control-shadow: none;
+  --accent: #38bdf8;
+  --accent-2: #2563eb;
+  --accent-grad: linear-gradient(135deg, #38bdf8, #2563eb);
+  --accent-border: rgba(56, 189, 248, 0.55);
+  --accent-soft: rgba(56, 189, 248, 0.14);
+  --accent-soft-strong: rgba(56, 189, 248, 0.25);
+  --accent-soft-text: #bae6fd;
+  --accent-contrast: #ffffff;
+  --accent-shadow: 0 2px 12px rgba(56, 189, 248, 0.4);
+  --sel-bg: rgba(56, 189, 248, 0.2);
+  --sel-border: rgba(56, 189, 248, 0.85);
+  --sel-border-w: 1px;
+  --sel-shadow: 0 0 10px rgba(56, 189, 248, 0.25);
+  --dl-grad: linear-gradient(135deg, #06b6d4, #2563eb);
+  --dl-border: rgba(103, 232, 249, 0.5);
+  --dl-text: #ffffff;
+  --dl-text-shadow: none;
+  --dl-shadow: 0 4px 16px rgba(37, 99, 235, 0.4);
+  --dl-shadow-hover: 0 6px 22px rgba(56, 189, 248, 0.55);
+  --ok: #2dd4bf;
+  --ok-text: #99f6e4;
+  --ok-soft: rgba(45, 212, 191, 0.16);
+  --ok-soft-strong: rgba(45, 212, 191, 0.28);
+  --ok-border: rgba(45, 212, 191, 0.5);
+  --ok-glow: rgba(45, 212, 191, 0.7);
+  --danger: #fb7185;
+  --danger-text: #fecdd3;
+  --danger-grad: linear-gradient(135deg, #fb7185, #e11d48);
+  --danger-soft: rgba(251, 113, 133, 0.2);
+  --danger-border: rgba(251, 113, 133, 0.6);
+  --danger-glow: rgba(251, 113, 133, 0.65);
+  --info-soft: rgba(56, 189, 248, 0.16);
+  --info-border: rgba(56, 189, 248, 0.45);
+  --info-text: #7dd3fc;
+  --info-soft-hover: rgba(56, 189, 248, 0.28);
+  --info-border-hover: rgba(125, 211, 252, 0.7);
+  --info-glow: rgba(56, 189, 248, 0.3);
+  --purple-soft: rgba(129, 140, 248, 0.22);
+  --purple-text: #c7d2fe;
+  --focus-border: rgba(56, 189, 248, 0.8);
+  --tabs-bg: rgba(56, 189, 248, 0.07);
+  --progress-bg: rgba(56, 189, 248, 0.14);
+  --progress-fill: linear-gradient(90deg, #0ea5e9, #22d3ee, #34d399);
+  --disabled-bg: #1e3a5f;
+  --disabled-text: #6b8cae;
+  --brand-color: #e0f2fe;
+  --brand-transform: none;
+  --brand-font: inherit;
+  --brand-spacing: 0.2px;
+  --logo-filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.6));
+  --label-font: inherit;
+  --label-transform: none;
+  --label-spacing: normal;
+  --btn-font: inherit;
+  --btn-transform: none;
+  --btn-spacing: 0.15px;
+  --dot-border: #081221;
+  --live-badge-bg: rgba(251, 113, 133, 0.2);
+  --live-badge-text: #fecdd3;
+  --live-badge-border: rgba(251, 113, 133, 0.55);
+  --live-badge-shadow: 0 0 10px rgba(251, 113, 133, 0.35);
+  --live-grad: linear-gradient(135deg, #fb7185, #be123c);
+  --live-border: rgba(251, 113, 133, 0.6);
+  --selection-grad: linear-gradient(90deg, rgba(45, 212, 191, 0.55), rgba(56, 189, 248, 0.6));
+  --marker-border: rgba(56, 189, 248, 0.4);
+  --marker-glow: 0 0 28px 6px rgba(56, 189, 248, 0.2), inset 0 0 24px 2px rgba(56, 189, 248, 0.1);
+}
+
+/* ------------------------------ VIOLET (deep purple, violet/pink accents) - */
+html[data-vc-theme="violet"] {
+  --scheme: dark;
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --bg: linear-gradient(180deg, rgba(24, 16, 40, 0.98), rgba(15, 10, 26, 0.98));
+  --panel-border: 1px solid rgba(192, 132, 252, 0.3);
+  --panel-radius: 16px;
+  --panel-shadow: 0 22px 54px rgba(8, 2, 20, 0.85), inset 0 0 0 1px rgba(192, 132, 252, 0.12);
+  --panel-blur: blur(18px);
+  --fg: #ede9fe;
+  --fg-strong: #ffffff;
+  --muted: #a99bc7;
+  --faint: #7d6f9c;
+  --card: rgba(26, 18, 43, 0.99);
+  --card-border: rgba(192, 132, 252, 0.3);
+  --card-shadow: 0 14px 36px rgba(6, 2, 16, 0.82);
+  --card-radius: 12px;
+  --select-bg: #221736;
+  --surface: rgba(192, 132, 252, 0.09);
+  --surface-hover: rgba(192, 132, 252, 0.2);
+  --surface-faint: rgba(192, 132, 252, 0.05);
+  --border: rgba(192, 132, 252, 0.18);
+  --border-hover: rgba(192, 132, 252, 0.45);
+  --drawer: rgba(16, 10, 28, 0.78);
+  --well: rgba(10, 6, 18, 0.6);
+  --well-focus: rgba(10, 6, 18, 0.85);
+  --btn-radius: 9px;
+  --dl-radius: 10px;
+  --tile-radius: 8px;
+  --input-radius: 7px;
+  --pill-radius: 999px;
+  --control-shadow: none;
+  --accent: #a855f7;
+  --accent-2: #ec4899;
+  --accent-grad: linear-gradient(135deg, #a855f7, #ec4899);
+  --accent-border: rgba(216, 180, 254, 0.55);
+  --accent-soft: rgba(168, 85, 247, 0.16);
+  --accent-soft-strong: rgba(168, 85, 247, 0.28);
+  --accent-soft-text: #e9d5ff;
+  --accent-contrast: #ffffff;
+  --accent-shadow: 0 2px 12px rgba(168, 85, 247, 0.45);
+  --sel-bg: rgba(236, 72, 153, 0.2);
+  --sel-border: rgba(244, 114, 182, 0.85);
+  --sel-border-w: 1px;
+  --sel-shadow: 0 0 10px rgba(236, 72, 153, 0.28);
+  --dl-grad: linear-gradient(135deg, #c084fc, #7c3aed);
+  --dl-border: rgba(216, 180, 254, 0.5);
+  --dl-text: #ffffff;
+  --dl-text-shadow: none;
+  --dl-shadow: 0 4px 16px rgba(124, 58, 237, 0.45);
+  --dl-shadow-hover: 0 6px 22px rgba(192, 132, 252, 0.6);
+  --ok: #34d399;
+  --ok-text: #a7f3d0;
+  --ok-soft: rgba(52, 211, 153, 0.15);
+  --ok-soft-strong: rgba(52, 211, 153, 0.28);
+  --ok-border: rgba(52, 211, 153, 0.5);
+  --ok-glow: rgba(52, 211, 153, 0.7);
+  --danger: #fb7185;
+  --danger-text: #fecdd3;
+  --danger-grad: linear-gradient(135deg, #fb7185, #e11d48);
+  --danger-soft: rgba(251, 113, 133, 0.2);
+  --danger-border: rgba(251, 113, 133, 0.6);
+  --danger-glow: rgba(251, 113, 133, 0.65);
+  --info-soft: rgba(129, 140, 248, 0.18);
+  --info-border: rgba(129, 140, 248, 0.45);
+  --info-text: #a5b4fc;
+  --info-soft-hover: rgba(129, 140, 248, 0.3);
+  --info-border-hover: rgba(165, 180, 252, 0.7);
+  --info-glow: rgba(129, 140, 248, 0.3);
+  --purple-soft: rgba(236, 72, 153, 0.22);
+  --purple-text: #fbcfe8;
+  --focus-border: rgba(192, 132, 252, 0.85);
+  --tabs-bg: rgba(192, 132, 252, 0.08);
+  --progress-bg: rgba(192, 132, 252, 0.15);
+  --progress-fill: linear-gradient(90deg, #a855f7, #ec4899, #f472b6);
+  --disabled-bg: #3b2a55;
+  --disabled-text: #8f7fb0;
+  --brand-color: #f3e8ff;
+  --brand-transform: none;
+  --brand-font: inherit;
+  --brand-spacing: 0.2px;
+  --logo-filter: drop-shadow(0 0 6px rgba(192, 132, 252, 0.65));
+  --label-font: inherit;
+  --label-transform: none;
+  --label-spacing: normal;
+  --btn-font: inherit;
+  --btn-transform: none;
+  --btn-spacing: 0.15px;
+  --dot-border: #140c22;
+  --live-badge-bg: rgba(244, 114, 182, 0.2);
+  --live-badge-text: #fbcfe8;
+  --live-badge-border: rgba(244, 114, 182, 0.55);
+  --live-badge-shadow: 0 0 10px rgba(236, 72, 153, 0.4);
+  --live-grad: linear-gradient(135deg, #ec4899, #be123c);
+  --live-border: rgba(244, 114, 182, 0.6);
+  --selection-grad: linear-gradient(90deg, rgba(52, 211, 153, 0.55), rgba(236, 72, 153, 0.6));
+  --marker-border: rgba(192, 132, 252, 0.42);
+  --marker-glow: 0 0 28px 6px rgba(168, 85, 247, 0.22), inset 0 0 24px 2px rgba(168, 85, 247, 0.12);
+}
+
+/* ------------------------------ PLASTIC (glossy light toy plastic) ------- */
+html[data-vc-theme="plastic"] {
+  --scheme: light;
+  --font: "Segoe UI", "Trebuchet MS", -apple-system, sans-serif;
+  --bg: linear-gradient(160deg, #fff7ec 0%, #e9f8f4 48%, #d9eef7 100%);
+  --panel-border: 3px solid #ffffff;
+  --panel-radius: 24px;
+  --panel-shadow: 0 10px 0 #b9d3dc, 0 22px 38px rgba(0, 0, 0, 0.45), inset 0 3px 0 rgba(255, 255, 255, 0.95), inset 0 -4px 0 rgba(120, 160, 175, 0.25);
+  --panel-blur: none;
+  --fg: #2b3b43;
+  --fg-strong: #16262e;
+  --muted: #5d7682;
+  --faint: #8aa1ab;
+  --card: linear-gradient(180deg, #ffffff, #eef8fa);
+  --card-border: #c5dde3;
+  --card-shadow: 0 8px 0 #c2d9df, 0 16px 28px rgba(20, 50, 60, 0.28);
+  --card-radius: 18px;
+  --select-bg: #ffffff;
+  --surface: linear-gradient(180deg, #ffffff, #e8f3f5);
+  --surface-hover: linear-gradient(180deg, #ffffff, #d9eef2);
+  --surface-faint: rgba(255, 255, 255, 0.6);
+  --border: #b9d4db;
+  --border-hover: #8fb8c4;
+  --drawer: rgba(255, 255, 255, 0.6);
+  --well: linear-gradient(180deg, #dfeef2, #eef7f9);
+  --well-focus: #ffffff;
+  --btn-radius: 12px;
+  --dl-radius: 16px;
+  --tile-radius: 12px;
+  --input-radius: 10px;
+  --pill-radius: 999px;
+  --control-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 2px 0 #b3ccd4;
+  --accent: #ff7a59;
+  --accent-2: #ff4f7b;
+  --accent-grad: linear-gradient(180deg, #ff9a6b 0%, #ff6b5e 55%, #ff4f7b 100%);
+  --accent-border: #e04f66;
+  --accent-soft: rgba(255, 122, 89, 0.16);
+  --accent-soft-strong: rgba(255, 122, 89, 0.28);
+  --accent-soft-text: #c2410c;
+  --accent-contrast: #ffffff;
+  --accent-shadow: 0 3px 0 #c53d55, 0 6px 12px rgba(255, 95, 109, 0.35);
+  --sel-bg: linear-gradient(180deg, #b8f3e6, #8fe6d8);
+  --sel-border: #17a398;
+  --sel-border-w: 2px;
+  --sel-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 2px 0 #6fbcb2;
+  --dl-grad: linear-gradient(180deg, #58d6c4 0%, #22b8a6 55%, #159c93 100%);
+  --dl-border: #0f8a82;
+  --dl-text: #ffffff;
+  --dl-text-shadow: 0 1px 0 rgba(0, 80, 74, 0.55);
+  --dl-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.65), 0 4px 0 #0d7670, 0 8px 14px rgba(21, 156, 147, 0.35);
+  --dl-shadow-hover: inset 0 2px 0 rgba(255, 255, 255, 0.75), 0 4px 0 #0d7670, 0 10px 18px rgba(21, 156, 147, 0.5);
+  --ok: #17a398;
+  --ok-text: #0f766e;
+  --ok-soft: rgba(23, 163, 152, 0.16);
+  --ok-soft-strong: rgba(23, 163, 152, 0.28);
+  --ok-border: #17a398;
+  --ok-glow: rgba(23, 163, 152, 0.45);
+  --danger: #ef4444;
+  --danger-text: #b91c1c;
+  --danger-grad: linear-gradient(180deg, #ff7a7a, #ef4444);
+  --danger-soft: rgba(239, 68, 68, 0.14);
+  --danger-border: #ef4444;
+  --danger-glow: rgba(239, 68, 68, 0.45);
+  --info-soft: rgba(56, 152, 236, 0.14);
+  --info-border: #56a3d9;
+  --info-text: #16639c;
+  --info-soft-hover: rgba(56, 152, 236, 0.24);
+  --info-border-hover: #2f7fb8;
+  --info-glow: rgba(56, 152, 236, 0.25);
+  --purple-soft: rgba(168, 85, 247, 0.14);
+  --purple-text: #7e22ce;
+  --focus-border: #17a398;
+  --tabs-bg: rgba(255, 255, 255, 0.7);
+  --progress-bg: #d3e7ec;
+  --progress-fill: linear-gradient(90deg, #22b8a6, #58d6c4, #ffb347);
+  --disabled-bg: #c7d9de;
+  --disabled-text: #7d959e;
+  --brand-color: #0f6f78;
+  --brand-transform: none;
+  --brand-font: "Segoe UI", "Trebuchet MS", sans-serif;
+  --brand-spacing: 0.2px;
+  --logo-filter: drop-shadow(0 2px 0 rgba(255, 255, 255, 0.8));
+  --label-font: inherit;
+  --label-transform: none;
+  --label-spacing: normal;
+  --btn-font: inherit;
+  --btn-transform: none;
+  --btn-spacing: 0.2px;
+  --dot-border: #ffffff;
+  --live-badge-bg: linear-gradient(180deg, #ff8a8a, #ef4444);
+  --live-badge-text: #ffffff;
+  --live-badge-border: #c53030;
+  --live-badge-shadow: 0 2px 0 #b02a2a;
+  --live-grad: linear-gradient(180deg, #ff8a8a 0%, #ef4444 60%, #dc2626 100%);
+  --live-border: #b91c1c;
+  --selection-grad: linear-gradient(90deg, rgba(23, 163, 152, 0.55), rgba(255, 122, 89, 0.6));
+  --marker-border: rgba(23, 163, 152, 0.5);
+  --marker-glow: 0 0 20px 4px rgba(23, 163, 152, 0.25), inset 0 0 20px 2px rgba(23, 163, 152, 0.12);
+}
+
+/* ------------------------------ CONSTRUCTION (concrete + hazard yellow) -- */
+html[data-vc-theme="construction"] {
+  --scheme: dark;
+  --font: "Segoe UI", "Roboto Condensed", Arial, sans-serif;
+  --bg: repeating-linear-gradient(135deg, rgba(255, 196, 0, 0.045) 0 10px, transparent 10px 20px), linear-gradient(180deg, #34383d 0%, #24282c 100%);
+  --panel-border: 2px solid #0e0f10;
+  --panel-radius: 8px;
+  --panel-shadow: 0 0 0 2px #ffc400, 0 6px 0 #0b0c0d, 0 22px 46px rgba(0, 0, 0, 0.75), inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  --panel-blur: none;
+  --fg: #e7e5e4;
+  --fg-strong: #ffffff;
+  --muted: #a8a29e;
+  --faint: #78716c;
+  --card: #26292d;
+  --card-border: #ffc400;
+  --card-shadow: 0 4px 0 #0b0c0d, 0 14px 30px rgba(0, 0, 0, 0.7);
+  --card-radius: 6px;
+  --select-bg: #17191b;
+  --surface: #34383d;
+  --surface-hover: #40454b;
+  --surface-faint: rgba(255, 255, 255, 0.04);
+  --border: #55595e;
+  --border-hover: #ffc400;
+  --drawer: rgba(12, 13, 14, 0.72);
+  --well: #17191b;
+  --well-focus: #0f1112;
+  --btn-radius: 4px;
+  --dl-radius: 4px;
+  --tile-radius: 4px;
+  --input-radius: 4px;
+  --pill-radius: 4px;
+  --control-shadow: 0 2px 0 #0b0c0d;
+  --accent: #ffc400;
+  --accent-2: #ff9d00;
+  --accent-grad: linear-gradient(180deg, #ffd23f, #ffc400);
+  --accent-border: #0e0f10;
+  --accent-soft: rgba(255, 196, 0, 0.14);
+  --accent-soft-strong: rgba(255, 196, 0, 0.25);
+  --accent-soft-text: #ffd54a;
+  --accent-contrast: #141414;
+  --accent-shadow: 0 3px 0 #0b0c0d;
+  --sel-bg: rgba(255, 196, 0, 0.2);
+  --sel-border: #ffc400;
+  --sel-border-w: 2px;
+  --sel-shadow: inset 0 0 0 1px #0e0f10;
+  --dl-grad: linear-gradient(180deg, #ffd53d, #ffc400);
+  --dl-border: #0e0f10;
+  --dl-text: #17130a;
+  --dl-text-shadow: none;
+  --dl-shadow: 0 4px 0 #0b0c0d, 0 8px 16px rgba(0, 0, 0, 0.45);
+  --dl-shadow-hover: 0 4px 0 #0b0c0d, 0 10px 22px rgba(255, 196, 0, 0.35);
+  --ok: #38bdf8;
+  --ok-text: #7dd3fc;
+  --ok-soft: rgba(56, 189, 248, 0.14);
+  --ok-soft-strong: rgba(56, 189, 248, 0.25);
+  --ok-border: rgba(56, 189, 248, 0.65);
+  --ok-glow: rgba(56, 189, 248, 0.6);
+  --danger: #ef4444;
+  --danger-text: #fca5a5;
+  --danger-grad: linear-gradient(180deg, #f87171, #dc2626);
+  --danger-soft: rgba(239, 68, 68, 0.2);
+  --danger-border: rgba(248, 113, 113, 0.7);
+  --danger-glow: rgba(239, 68, 68, 0.7);
+  --info-soft: rgba(56, 189, 248, 0.14);
+  --info-border: rgba(56, 189, 248, 0.5);
+  --info-text: #7dd3fc;
+  --info-soft-hover: rgba(56, 189, 248, 0.24);
+  --info-border-hover: #7dd3fc;
+  --info-glow: rgba(56, 189, 248, 0.3);
+  --purple-soft: rgba(192, 132, 252, 0.18);
+  --purple-text: #e9d5ff;
+  --focus-border: #ffc400;
+  --tabs-bg: #17191b;
+  --progress-bg: #17191b;
+  --progress-fill: repeating-linear-gradient(-45deg, #ffc400 0 10px, #ff9d00 10px 20px);
+  --disabled-bg: #3b3f44;
+  --disabled-text: #8a8f95;
+  --brand-color: #ffc400;
+  --brand-transform: uppercase;
+  --brand-font: "Arial Black", "Segoe UI", sans-serif;
+  --brand-spacing: 0.6px;
+  --logo-filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.8));
+  --label-font: Consolas, "Courier New", monospace;
+  --label-transform: uppercase;
+  --label-spacing: 0.8px;
+  --btn-font: "Arial Black", "Segoe UI", sans-serif;
+  --btn-transform: uppercase;
+  --btn-spacing: 0.6px;
+  --dot-border: #0e0f10;
+  --live-badge-bg: #dc2626;
+  --live-badge-text: #ffffff;
+  --live-badge-border: #0e0f10;
+  --live-badge-shadow: 0 2px 0 #0b0c0d;
+  --live-grad: linear-gradient(180deg, #f87171, #dc2626);
+  --live-border: #0e0f10;
+  --selection-grad: linear-gradient(90deg, rgba(56, 189, 248, 0.55), rgba(255, 196, 0, 0.6));
+  --marker-border: rgba(255, 196, 0, 0.45);
+  --marker-glow: 0 0 24px 5px rgba(255, 196, 0, 0.22), inset 0 0 22px 2px rgba(255, 196, 0, 0.1);
+}
+
+/* ==========================================================================
+   COMPONENT RULES (shared, token-driven)
+   ========================================================================== */
+
+/* Panel shell */
+html[data-vc-theme] #vc-clipper-panel {
+  background: var(--bg) !important;
+  border: var(--panel-border) !important;
+  border-radius: var(--panel-radius) !important;
+  box-shadow: var(--panel-shadow) !important;
+  color: var(--fg) !important;
+  backdrop-filter: var(--panel-blur) !important;
+  -webkit-backdrop-filter: var(--panel-blur) !important;
+  color-scheme: var(--scheme) !important;
+}
+html[data-vc-theme] #vc-clipper-panel,
+html[data-vc-theme] #vc-clipper-panel * {
+  font-family: var(--font) !important;
+}
+
+/* Header / brand / live badge */
+html[data-vc-theme] #vc-clipper-panel .vc-header {
+  background: transparent !important;
+  border-bottom: none !important;
+}
+html[data-vc-theme] #vc-clipper-panel .vc-brand {
+  color: var(--brand-color) !important;
+  font-family: var(--brand-font) !important;
+  text-transform: var(--brand-transform) !important;
+  letter-spacing: var(--brand-spacing) !important;
+  text-shadow: none !important;
+}
+html[data-vc-theme] #vc-clipper-panel .vc-devil-logo {
+  filter: var(--logo-filter) !important;
+}
+html[data-vc-theme] #vc-clipper-panel .vc-live-badge {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 3px !important;
+  padding: 2px 7px !important;
+  border-radius: 999px !important;
+  background: var(--live-badge-bg) !important;
+  color: var(--live-badge-text) !important;
+  border: 1px solid var(--live-badge-border) !important;
+  box-shadow: var(--live-badge-shadow) !important;
+  font-size: 9.5px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.6px !important;
+  line-height: 1.4 !important;
+  white-space: nowrap !important;
+  animation: mbLivePulse 1.6s ease-in-out infinite !important;
+}
+html[data-vc-theme] #vc-clipper-panel .vc-live-badge.vc-hidden {
+  display: none !important;
+}
+@keyframes mbLivePulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.58; }
+}
+html[data-vc-theme] #vc-clipper-panel .vc-icon-btn,
+html[data-vc-theme] #vc-clipper-panel .vc-close-btn {
+  color: var(--muted) !important;
+  border-radius: var(--btn-radius) !important;
+}
+html[data-vc-theme] #vc-clipper-panel .vc-icon-btn:hover,
+html[data-vc-theme] #vc-clipper-panel .vc-icon-btn.vc-active,
+html[data-vc-theme] #vc-clipper-panel .vc-close-btn:hover {
+  background: var(--surface-hover) !important;
+  color: var(--fg-strong) !important;
+}
+html[data-vc-theme] #vc-clipper-panel .vc-update-dot {
+  background: var(--danger) !important;
+  border-color: var(--dot-border) !important;
+  box-shadow: 0 0 6px var(--danger-glow) !important;
+}
+
+/* Settings popover */
+html[data-vc-theme] #vc-clipper-panel .vc-settings-popover {
+  width: 214px !important;
+  background: var(--card) !important;
+  border: 1px solid var(--card-border) !important;
+  border-radius: var(--card-radius) !important;
+  box-shadow: var(--card-shadow) !important;
+}
+html[data-vc-theme] #vc-clipper-panel .vc-pop-label {
+  color: var(--muted) !important;
+  font-family: var(--label-font) !important;
+  text-transform: var(--label-transform) !important;
+  letter-spacing: var(--label-spacing) !important;
+}
+html[data-vc-theme] #vc-clipper-panel .vc-theme-select {
+  appearance: auto !important;
+  -webkit-appearance: menulist !important;
+  height: 28px !important;
+  min-width: 124px !important;
+  max-width: 132px !important;
+  padding: 0 4px 0 7px !important;
+  background: var(--select-bg) !important;
+  color: var(--fg-strong) !important;
+  border: 1px solid var(--card-border) !important;
+  border-radius: var(--input-radius) !important;
+  font-family: var(--font) !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+  cursor: pointer !important;
+  outline: none !important;
+}
+html[data-vc-theme] #vc-clipper-panel .vc-theme-select:focus-visible {
+  border-color: var(--focus-border) !important;
+  box-shadow: 0 0 0 2px var(--info-soft) !important;
+}
+html[data-vc-theme] #vc-clipper-panel .vc-hotkey-btn {
+  background: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  color: var(--fg) !important;
+  border-radius: var(--btn-radius) !important;
+  box-shadow: var(--control-shadow) !important;
+}
+html[data-vc-theme] #vc-clipper-panel .vc-hotkey-btn:hover {
+  background: var(--surface-hover) !important;
+  border-color: var(--border-hover) !important;
+  color: var(--fg-strong) !important;
+}
+html[data-vc-theme] #vc-clipper-panel .vc-hotkey-btn.vc-recording {
+  background: var(--danger-grad) !important;
+  color: #ffffff !important;
+  border-color: var(--danger) !important;
+  box-shadow: 0 0 10px var(--danger-glow) !important;
+}
+html[data-vc-theme] #vc-clipper-panel .vc-autoupdate-btn.vc-au-on {
+  background: var(--ok-soft) !important;
+  border: 1px solid var(--ok-border) !important;
+  color: var(--ok-text) !important;
+  border-radius: var(--btn-radius) !important;
+}
+html[data-vc-theme] #vc-clipper-panel .vc-autoupdate-btn.vc-au-on .vc-au-box {
+  border-color: var(--ok) !important;
+  background: var(--ok-soft-strong) !important;
+  color: #ffffff !important;
+}
+html[data-vc-theme] #vc-clipper-panel .vc-autoupdate-btn.vc-au-off {
+  background: var(--accent-soft) !important;
+  border: 1px solid var(--accent-border) !important;
+  color: var(--accent-soft-text) !important;
+  border-radius: var(--btn-radius) !important;
+}
+html[data-vc-theme] #vc-clipper-panel .vc-autoupdate-btn.vc-au-off .vc-au-box {
+  border-color: var(--danger) !important;
+  background: var(--accent-soft) !important;
+  color: transparent !important;
+}
+html[data-vc-theme] #vc-clipper-panel .vc-update-banner {
+  background: var(--accent-soft) !important;
+  border: 1px solid var(--accent-border) !important;
+  border-radius: var(--tile-radius) !important;
+}
+html[data-vc-theme] #vc-clipper-panel .vc-update-title {
+  color: var(--accent-soft-text) !important;
+}
+html[data-vc-theme] #vc-clipper-panel .vc-update-btn-primary {
+  background: var(--accent-grad) !important;
+  border: 1px solid var(--accent-border) !important;
+  color: var(--accent-contrast) !important;
+  border-radius: var(--btn-radius) !important;
+}
+html[data-vc-theme] #vc-clipper-panel .vc-update-btn-gh {
+  background: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  color: var(--fg) !important;
+  border-radius: var(--btn-radius) !important;
+}
+html[data-vc-theme] #vc-clipper-panel .vc-update-btn-gh:hover {
+  background: var(--surface-hover) !important;
+  color: var(--fg-strong) !important;
+}
+html[data-vc-theme] #vc-clipper-panel .vc-update-msg {
+  color: var(--ok-text) !important;
+}
+
+/* Mode tabs */
+html[data-vc-theme] #vc-clipper-panel .vc-mode-tabs {
+  background: var(--tabs-bg) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--pill-radius) !important;
+  box-shadow: var(--control-shadow) !important;
+}
+html[data-vc-theme] #vc-clipper-panel .vc-mode-tabs .vc-mode-tab {
+  background: transparent !important;
+  border-color: transparent !important;
+  color: var(--muted) !important;
+  border-radius: var(--pill-radius) !important;
+  font-family: var(--btn-font) !important;
+  text-transform: var(--btn-transform) !important;
+  letter-spacing: var(--btn-spacing) !important;
+}
+html[data-vc-theme] #vc-clipper-panel .vc-mode-tabs .vc-mode-tab:hover {
+  color: var(--fg-strong) !important;
+  background: var(--surface-hover) !important;
+}
+html[data-vc-theme] #vc-clipper-panel .vc-mode-tabs .vc-mode-tab.vc-active {
+  background: var(--accent-grad) !important;
+  border-color: var(--accent-border) !important;
+  color: var(--accent-contrast) !important;
+  box-shadow: var(--accent-shadow) !important;
+}
+html[data-vc-theme] #vc-clipper-panel .vc-shot-btn {
+  background: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  color: var(--fg) !important;
+  border-radius: var(--pill-radius) !important;
+  box-shadow: var(--control-shadow) !important;
+  font-family: var(--btn-font) !important;
+  text-transform: var(--btn-transform) !important;
+  letter-spacing: var(--btn-spacing) !important;
+}
+html[data-vc-theme] #vc-clipper-panel .vc-shot-btn:hover {
+  background: var(--surface-hover) !important;
+  border-color: var(--border-hover) !important;
+  color: var(--fg-strong) !important;
+  box-shadow: 0 0 14px var(--info-glow) !important;
+}
+html[data-vc-theme] #vc-clipper-panel .vc-shot-btn.vc-active {
+  background: var(--accent-grad) !important;
+  border-color: var(--accent-border) !important;
+  color: var(--accent-contrast) !important;
+  box-shadow: var(--accent-shadow) !important;
+}
+html[data-vc-theme] #vc-clipper-panel .vc-shot-btn.vc-active:hover {
+  background: var(--accent-grad) !important;
+  border-color: var(--border-hover) !important;
+  color: var(--accent-contrast) !important;
+  box-shadow: 0 0 18px var(--accent-soft-strong), inset 0 0 0 1px rgba(255, 255, 255, 0.25) !important;
+}
+
+/* Quality tiles */
+html[data-vc-theme] #vc-clipper-panel .vc-quality-item {
+  background: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--tile-radius) !important;
+  box-shadow: var(--control-shadow) !important;
+}
+html[data-vc-theme] #vc-clipper-panel .vc-quality-item:hover {
+  background: var(--surface-hover) !important;
+  border-color: var(--border-hover) !important;
+}
+html[data-vc-theme] #vc-clipper-panel .vc-q-name {
+  color: var(--fg) !important;
+}
+html[data-vc-theme] #vc-clipper-panel .vc-quality-item.vc-selected {
+  background: var(--sel-bg) !important;
+  border: var(--sel-border-w) solid var(--sel-border) !important;
+  box-shadow: var(--sel-shadow) !important;
+}
+html[data-vc-theme] #vc-clipper-panel .vc-quality-item.vc-selected .vc-q-name {
+  color: var(--fg-strong) !important;
+}
+html[data-vc-theme] #vc-clipper-panel .vc-refresh-formats-btn {
+  background: var(--info-soft) !important;
+  border: 1px solid var(--info-border) !important;
+  color: var(--info-text) !important;
+  border-radius: var(--tile-radius) !important;
+}
+html[data-vc-theme] #vc-clipper-panel .vc-refresh-formats-btn:hover {
+  background: var(--info-soft-hover) !important;
+  border-color: var(--info-border-hover) !important;
+  color: var(--fg-strong) !important;
+  box-shadow: 0 0 10px var(--info-glow) !important;
+}
+html[data-vc-theme] #vc-clipper-panel .vc-refresh-formats-btn.vc-done {
+  color: var(--ok-text) !important;
+  border-color: var(--ok-border) !important;
+  background: var(--ok-soft) !important;
+}
+
+/* Primary download button */
+html[data-vc-theme] #vc-clipper-panel .vc-download-btn {
+  background: var(--dl-grad) !important;
+  border: 1px solid var(--dl-border) !important;
+  color: var(--dl-text) !important;
+  border-radius: var(--dl-radius) !important;
+  box-shadow: var(--dl-shadow) !important;
+  text-shadow: var(--dl-text-shadow) !important;
+  font-family: var(--btn-font) !important;
+  text-transform: var(--btn-transform) !important;
+  letter-spacing: var(--btn-spacing) !important;
+}
+html[data-vc-theme] #vc-clipper-panel .vc-download-btn:hover {
+  box-shadow: var(--dl-shadow-hover) !important;
+}
+html[data-vc-theme] #vc-clipper-panel .vc-download-btn:disabled {
+  background: var(--disabled-bg) !important;
+  border-color: transparent !important;
+  color: var(--disabled-text) !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+html[data-vc-theme] #vc-clipper-panel .vc-download-btn.vc-live-rec {
+  background: var(--live-grad) !important;
+  border-color: var(--live-border) !important;
+  color: #ffffff !important;
+}
+html[data-vc-theme] #vc-clipper-panel .vc-download-btn.vc-live-rec:hover {
+  box-shadow: 0 0 22px var(--danger-glow) !important;
+}
+
+/* History / downloads drawer */
+html[data-vc-theme] #vc-clipper-panel .vc-downloads-toggle-btn {
+  background: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  color: var(--fg) !important;
+  border-radius: var(--tile-radius) !important;
+  box-shadow: var(--control-shadow) !important;
+}
+html[data-vc-theme] #vc-clipper-panel .vc-downloads-toggle-btn:hover,
+html[data-vc-theme] #vc-clipper-panel .vc-downloads-toggle-btn.vc-open {
+  background: var(--surface-hover) !important;
+  border-color: var(--border-hover) !important;
+  color: var(--fg-strong) !important;
+}
+html[data-vc-theme] #vc-clipper-panel .vc-dl-toggle-left svg,
+html[data-vc-theme] #vc-clipper-panel .vc-dl-chev {
+  color: var(--muted) !important;
+}
+html[data-vc-theme] #vc-clipper-panel .vc-downloads-drawer {
+  background: var(--drawer) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--tile-radius) !important;
+}
+html[data-vc-theme] #vc-clipper-panel .vc-dl-empty {
+  color: var(--faint) !important;
+}
+html[data-vc-theme] #vc-clipper-panel .vc-dl-item {
+  background: var(--surface-faint) !important;
+}
+html[data-vc-theme] #vc-clipper-panel .vc-dl-item:hover {
+  background: var(--surface-hover) !important;
+}
+html[data-vc-theme] #vc-clipper-panel .vc-dl-open-btn {
+  background: transparent !important;
+  color: var(--fg) !important;
+}
+html[data-vc-theme] #vc-clipper-panel .vc-dl-badge-vid {
+  background: var(--ok-soft) !important;
+  color: var(--ok-text) !important;
+}
+html[data-vc-theme] #vc-clipper-panel .vc-dl-badge-cut {
+  background: var(--accent-soft-strong) !important;
+  color: var(--accent-soft-text) !important;
+}
+html[data-vc-theme] #vc-clipper-panel .vc-dl-badge-mp3 {
+  background: var(--purple-soft) !important;
+  color: var(--purple-text) !important;
+}
+html[data-vc-theme] #vc-clipper-panel .vc-dl-badge-shot {
+  background: var(--info-soft) !important;
+  color: var(--info-text) !important;
+}
+html[data-vc-theme] #vc-clipper-panel .vc-dl-meta {
+  color: var(--muted) !important;
+}
+html[data-vc-theme] #vc-clipper-panel .vc-dl-folder-btn {
+  background: transparent !important;
+  border-color: transparent !important;
+  color: var(--muted) !important;
+}
+html[data-vc-theme] #vc-clipper-panel .vc-dl-folder-btn:hover {
+  background: var(--surface-hover) !important;
+  color: var(--fg-strong) !important;
+}
+html[data-vc-theme] #vc-clipper-panel .vc-downloads-footer {
+  border-top: 1px solid var(--border) !important;
+}
+html[data-vc-theme] #vc-clipper-panel .vc-dl-page-btn {
+  background: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  color: var(--muted) !important;
+}
+html[data-vc-theme] #vc-clipper-panel .vc-dl-page-btn.vc-active {
+  background: var(--accent-soft-strong) !important;
+  border-color: var(--accent-border) !important;
+  color: var(--fg-strong) !important;
+}
+html[data-vc-theme] #vc-clipper-panel .vc-dl-page-btn:hover:not(.vc-active) {
+  background: var(--surface-hover) !important;
+  color: var(--fg-strong) !important;
+}
+html[data-vc-theme] #vc-clipper-panel .vc-downloads-clear-btn {
+  background: transparent !important;
+  color: var(--faint) !important;
+}
+html[data-vc-theme] #vc-clipper-panel .vc-downloads-clear-btn:hover {
+  color: var(--danger-text) !important;
+}
+
+/* Advanced / fragment / crop controls */
+html[data-vc-theme] #vc-clipper-panel .vc-advanced-top {
+  border-top: 1px solid var(--border) !important;
+}
+html[data-vc-theme] #vc-clipper-panel .vc-video-title {
+  color: var(--muted) !important;
+  background: transparent !important;
+  border: none !important;
+}
+html[data-vc-theme] #vc-clipper-panel .vc-video-title.vc-no-video {
+  color: var(--danger-text) !important;
+}
+html[data-vc-theme] #vc-clipper-panel .vc-frag-summary {
+  color: var(--fg) !important;
+}
+html[data-vc-theme] #vc-clipper-panel .vc-duration-text {
+  color: var(--fg) !important;
+}
+html[data-vc-theme] #vc-clipper-panel .vc-duration-label {
+  color: var(--muted) !important;
+}
+html[data-vc-theme] #vc-clipper-panel .vc-time-input {
+  background: var(--well) !important;
+  border: 1px solid var(--border) !important;
+  color: var(--fg-strong) !important;
+  border-radius: var(--input-radius) !important;
+  box-shadow: var(--control-shadow) !important;
+}
+html[data-vc-theme] #vc-clipper-panel .vc-time-input:focus {
+  border-color: var(--focus-border) !important;
+  background: var(--well-focus) !important;
+  color: var(--fg-strong) !important;
+}
+html[data-vc-theme] #vc-clipper-panel .vc-lock-btn,
+html[data-vc-theme] #vc-clipper-panel .vc-step-btn,
+html[data-vc-theme] #vc-clipper-panel .vc-pin-btn {
+  background: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  color: var(--fg) !important;
+  border-radius: var(--input-radius) !important;
+  box-shadow: var(--control-shadow) !important;
+}
+html[data-vc-theme] #vc-clipper-panel .vc-lock-btn:hover,
+html[data-vc-theme] #vc-clipper-panel .vc-step-btn:hover,
+html[data-vc-theme] #vc-clipper-panel .vc-pin-btn:hover {
+  background: var(--surface-hover) !important;
+  border-color: var(--border-hover) !important;
+  color: var(--fg-strong) !important;
+}
+html[data-vc-theme] #vc-clipper-panel .vc-lock-btn.vc-locked {
+  background: var(--accent-soft-strong) !important;
+  border-color: var(--accent-border) !important;
+  color: var(--accent-soft-text) !important;
+}
+html[data-vc-theme] #vc-clipper-panel .vc-time-label {
+  color: var(--fg) !important;
+}
+html[data-vc-theme] #vc-clipper-panel .vc-dot-green {
+  background: var(--ok) !important;
+  box-shadow: 0 0 6px var(--ok-glow) !important;
+}
+html[data-vc-theme] #vc-clipper-panel .vc-dot-red {
+  background: var(--danger) !important;
+  box-shadow: 0 0 6px var(--danger-glow) !important;
+}
+html[data-vc-theme] #vc-clipper-panel .vc-pin-btn:hover {
+  background: var(--ok-soft) !important;
+  border-color: var(--ok-border) !important;
+  color: var(--ok-text) !important;
+}
+html[data-vc-theme] #vc-clipper-panel .vc-preview-btn {
+  background: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  color: var(--fg) !important;
+  border-radius: var(--btn-radius) !important;
+  box-shadow: var(--control-shadow) !important;
+}
+html[data-vc-theme] #vc-clipper-panel .vc-preview-btn:hover {
+  background: var(--surface-hover) !important;
+  border-color: var(--border-hover) !important;
+  color: var(--fg-strong) !important;
+}
+
+/* Progress */
+html[data-vc-theme] #vc-clipper-panel .vc-progress-box {
+  background: var(--drawer) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--tile-radius) !important;
+}
+html[data-vc-theme] #vc-clipper-panel .vc-progress-bar-bg {
+  background: var(--progress-bg) !important;
+}
+html[data-vc-theme] #vc-clipper-panel .vc-progress-bar-fill {
+  background: var(--progress-fill) !important;
+}
+html[data-vc-theme] #vc-clipper-panel .vc-progress-status {
+  color: var(--fg) !important;
+}
+html[data-vc-theme] #vc-clipper-panel .vc-reveal-inline-btn,
+html[data-vc-theme] #vc-clipper-panel .vc-action-secondary {
+  background: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  color: var(--fg-strong) !important;
+  border-radius: var(--btn-radius) !important;
+}
+html[data-vc-theme] #vc-clipper-panel .vc-reveal-inline-btn:hover,
+html[data-vc-theme] #vc-clipper-panel .vc-action-secondary:hover {
+  background: var(--surface-hover) !important;
+}
+
+/* More options toggle */
+html[data-vc-theme] #vc-clipper-panel .vc-advanced-toggle-btn {
+  background: transparent !important;
+  color: var(--muted) !important;
+}
+html[data-vc-theme] #vc-clipper-panel .vc-advanced-toggle-btn:hover {
+  color: var(--fg-strong) !important;
+  background: transparent !important;
+}
+html[data-vc-theme] #vc-clipper-panel .vc-advanced-toggle-btn .vc-adv-tri {
+  color: var(--accent) !important;
+}
+
+/* Crop controls */
+html[data-vc-theme] #vc-clipper-panel .vc-crop-toggle-btn {
+  background: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  color: var(--fg) !important;
+  border-radius: var(--btn-radius) !important;
+  box-shadow: var(--control-shadow) !important;
+}
+html[data-vc-theme] #vc-clipper-panel .vc-crop-toggle-btn:hover {
+  background: var(--surface-hover) !important;
+  border-color: var(--border-hover) !important;
+  color: var(--fg-strong) !important;
+}
+html[data-vc-theme] #vc-clipper-panel .vc-crop-toggle-btn.vc-crop-on {
+  background: var(--accent-grad) !important;
+  border-color: var(--accent-border) !important;
+  color: var(--accent-contrast) !important;
+  box-shadow: var(--accent-shadow) !important;
+}
+html[data-vc-theme] #vc-clipper-panel .vc-crop-dim-tag {
+  color: var(--muted) !important;
+}
+html[data-vc-theme] #vc-clipper-panel .vc-crop-input {
+  background: var(--well) !important;
+  border: 1px solid var(--border) !important;
+  color: var(--fg-strong) !important;
+  border-radius: var(--input-radius) !important;
+}
+html[data-vc-theme] #vc-clipper-panel .vc-crop-input:focus {
+  border-color: var(--focus-border) !important;
+  background: var(--well-focus) !important;
+}
+html[data-vc-theme] #vc-clipper-panel .vc-crop-x,
+html[data-vc-theme] #vc-clipper-panel .vc-crop-px {
+  color: var(--faint) !important;
+}
+html[data-vc-theme] #vc-clipper-panel .vc-crop-reset-btn {
+  background: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  color: var(--fg) !important;
+  border-radius: var(--input-radius) !important;
+  box-shadow: var(--control-shadow) !important;
+}
+html[data-vc-theme] #vc-clipper-panel .vc-crop-reset-btn:hover {
+  background: var(--surface-hover) !important;
+  border-color: var(--border-hover) !important;
+  color: var(--fg-strong) !important;
+}
+html[data-vc-theme] #vc-clipper-panel .vc-crop-reset-btn.vc-crop-active {
+  background: var(--accent-soft-strong) !important;
+  border-color: var(--accent-border) !important;
+  color: var(--accent-soft-text) !important;
+}
+
+/* Page-level overlays: timeline markers, crop frame, flash toast */
+html[data-vc-theme] #vc-video-highlight {
+  background: transparent !important;
+  border: 1.5px solid var(--marker-border) !important;
+  box-shadow: var(--marker-glow) !important;
+}
+html[data-vc-theme] #vc-native-markers .vc-track-selection {
+  background: var(--selection-grad) !important;
+  border-top: 2px solid var(--ok) !important;
+  border-bottom: 2px solid var(--danger) !important;
+}
+html[data-vc-theme] #vc-native-markers.vc-fallback-fixed {
+  background: var(--muted) !important;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.7) !important;
+}
+html[data-vc-theme] #vc-crop-overlay .vc-crop-box {
+  border: 1.5px solid var(--accent) !important;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.45), 0 0 10px var(--accent-soft-strong) !important;
+}
+html[data-vc-theme] #vc-crop-overlay .vc-crop-corner {
+  background: #ffffff !important;
+  border: 2px solid var(--accent) !important;
+}
+html[data-vc-theme] #vc-flash-overlay .vc-flash-toast {
+  background: var(--card) !important;
+  border: 1px solid var(--ok-border) !important;
+  color: var(--fg-strong) !important;
+}
+
+/* ==========================================================================
+   THEME-SPECIFIC EXTRAS
+   ========================================================================== */
+
+/* Plastic: glossy highlights, rounded sheen, tactile bevels */
+html[data-vc-theme="plastic"] #vc-clipper-panel::before {
+  content: "" !important;
+  position: absolute !important;
+  left: 12px !important;
+  right: 12px !important;
+  top: 4px !important;
+  height: 38px !important;
+  border-radius: 18px !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0)) !important;
+  pointer-events: none !important;
+  z-index: 0 !important;
+}
+html[data-vc-theme="plastic"] #vc-clipper-panel > .vc-header,
+html[data-vc-theme="plastic"] #vc-clipper-panel > .vc-body {
+  position: relative !important;
+  z-index: 1 !important;
+}
+html[data-vc-theme="plastic"] #vc-clipper-panel .vc-quality-item.vc-selected .vc-q-name,
+html[data-vc-theme="plastic"] #vc-clipper-panel .vc-quality-item.vc-selected,
+html[data-vc-theme="plastic"] #vc-clipper-panel .vc-download-btn,
+html[data-vc-theme="plastic"] #vc-clipper-panel .vc-mode-tabs .vc-mode-tab.vc-active {
+  color: var(--fg-strong) !important;
+}
+html[data-vc-theme="plastic"] #vc-clipper-panel .vc-download-btn {
+  color: #ffffff !important;
+}
+html[data-vc-theme="plastic"] #vc-clipper-panel .vc-mode-tabs .vc-mode-tab.vc-active {
+  color: #ffffff !important;
+  text-shadow: 0 1px 0 rgba(160, 40, 60, 0.45) !important;
+}
+
+/* Construction: hazard stripes, stencil look, hazard-yellow tape on selection */
+html[data-vc-theme="construction"] #vc-clipper-panel .vc-header {
+  padding-bottom: 12px !important;
+  background: repeating-linear-gradient(-45deg, #ffc400 0 9px, #111214 9px 18px) left bottom / 100% 6px no-repeat !important;
+  border-radius: 6px 6px 0 0 !important;
+}
+html[data-vc-theme="construction"] #vc-clipper-panel .vc-brand {
+  padding-left: 2px !important;
+  text-shadow: 0 2px 0 #0b0c0d !important;
+}
+html[data-vc-theme="construction"] #vc-clipper-panel .vc-mode-tabs .vc-mode-tab.vc-active,
+html[data-vc-theme="construction"] #vc-clipper-panel .vc-download-btn,
+html[data-vc-theme="construction"] #vc-clipper-panel .vc-shot-btn.vc-active {
+  text-shadow: none !important;
+}
+html[data-vc-theme="construction"] #vc-clipper-panel .vc-downloads-drawer,
+html[data-vc-theme="construction"] #vc-clipper-panel .vc-progress-box {
+  border-left: 3px solid var(--accent) !important;
+}
+html[data-vc-theme="construction"] #vc-clipper-panel .vc-quality-item.vc-selected {
+  background: repeating-linear-gradient(-45deg, rgba(255, 196, 0, 0.24) 0 8px, rgba(0, 0, 0, 0.22) 8px 16px) !important;
+}
+html[data-vc-theme="construction"] #vc-clipper-panel .vc-live-badge {
+  border-radius: 3px !important;
+  transform: skewX(-6deg) !important;
+}

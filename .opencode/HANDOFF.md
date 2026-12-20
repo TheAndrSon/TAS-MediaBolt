@@ -1,41 +1,46 @@
 # HANDOFF
 
 ## Состояние на 20.12.2026
-Форк создан и подготовлен к работе, код продукта ещё не менялся (ждём выбор вектора).
+Этап 0 «Фундамент» + первая часть вектора B (Live UI, структурные имена файлов) + темы оформления — готовы в рабочей копии
+`D:\OpenCode_Projects\HellDownloader` (коммит/пуш — см. ниже). В реальном Chrome расширение ещё не загружалось (нужен
+`node native_host/register.js` + «Load unpacked» вручную).
 
 ## Что сделано
-- Форк upstream `ArkadyYum/HellDownloader` → https://github.com/TheAndrSon/HellDownloader (`origin`).
-- Клонировано в `D:\OpenCode_Projects\HellDownloader`; remote `upstream` настроен, теги подтянуты.
-- База: upstream/main `c1d5bbc` = тег `v1.3.2` (17.12.2026).
-- Проведён разбор архитектуры upstream: `docs/PROJECT_GUIDE.md`.
-- Составлен план отличий и векторов: `docs/FORK_PLAN.md`.
-- Добавлены `AGENTS.md` (карта для агента) и этот HANDOFF.
+- Бренд **MediaBolt**: `fork.config.json` (версия `1.3.2.1`, бренд, repo, `hostName=com.mediabolt.downloader`,
+  `runtimeDir=MediaBolt`, `privateDir=MediaBolt`, список тем) + `scripts/sync-config.js`, который генерирует
+  `extension/config.js`, `native_host/config.js`, `extension/manifest.json`.
+- Новый RSA-ключ расширения: `native_host/ext_key.json` → extension ID `klkffadehoddnkilmnbbmdkadmhnojgc`.
+- `native_host/register.js` переписан под конфиг (свой рантайм/хост/реестр, без легаси `DevilDownload`, manifest не перезаписывает бренд/версию).
+- `native_host/host.js`: пути/бренд/версия/репозиторий из `config.js`; апдейтер только с нашего repo (`CFG.repo`, ветка `CFG.updaterBranch`),
+  синхронизирует `config.js` и `themes.css`; удалены `send_feedback`, вебхук Google Script/Telegram; `get_formats` отдаёт `uploadDate`/`extractor`;
+  имена файлов: `Uploader - Title [YYYY-MM-DD]_[quality].ext`, для live — `[LIVE]`.
+- `extension/background.js`: `importScripts('config.js')`, `HOST_NAME` из конфига, удалён релей `SEND_FEEDBACK`, cookie-комментарий бренда.
+- `extension/content.js`: бренд/ссылки из `CFG`; удалены «Report Bug»/«Donate» и их обработчики; добавлены темы (`applyTheme`, `#vc-theme-select`,
+  `vcThemeV1` в storage), бейдж `● LIVE`, кнопка `● Record LIVE`, `⏹ Stop recording`, передача `uploader/uploadDate/extractor` в `START_DOWNLOAD`.
+- `extension/themes.css` (новый, 45 КБ): 5 тем — `ember`, `ocean`, `violet`, `plastic`, `construction` (токены + общие правила + спец-блоки Plastic/Construction).
+- `install.bat`, `uninstall.bat`, `update_ytdlp.bat`, `package.bat`, `README.txt` — под MediaBolt; `package.bat` → `node scripts/package.js`
+  (zip `MediaBolt_Setup.zip`); `native_host/save_dialog.ps1` — заголовок MediaBolt.
+- `tests/fork.test.js` (7 тестов), `.github/workflows/ci.yml`, `.github/workflows/release.yml`.
+- Документация: `README.md`, `README.ru.md`, `AGENTS.md`, `docs/PROJECT_GUIDE.md`, `docs/FORK_PLAN.md`, этот HANDOFF.
 
 ## Проверено
-- `git status` — чисто; `main` = `origin/main` = `upstream/main` = `c1d5bbc`.
-- Изучены `install.bat`, `native_host/register.js`, `native_host/host.js` (ключевые секции),
-  `extension/manifest.json`, `extension/background.js` (начало), `extension/unclose_shadow.js` (начало),
-  `README.ru.md`, `package.bat`, `ext_key.json`.
-- Найдены точки, обязательные к изменению в форке:
-  - `host.js`: `GITHUB_REPO = 'ArkadyYum/HellDownloader'` (автообновление с чужого `main`), feedback-вебхук,
-    пути `C:\Users\Public\HellDownloader` / `%LOCALAPPDATA%\HellDownloader`, fallback версии `'1.3.2'`.
-  - `register.js`: шаблон манифеста с `name: 'HellDownloader'`, версией `'1.3.2'`, путём `C:\Users\Public\HellDownloader`,
-    именем хоста `com.vibecoding.videoclipper`, легаси-зеркалом `C:\Users\Public\DevilDownload`.
-  - `extension/manifest.json`: имя/описание/`default_title`/ключ; `background.js`: `HOST_NAME`;
-    `content.js`: бренд в шапке панели и ссылка на релизы ArkadyYum.
-  - `install.bat`, `uninstall.bat`, `package.bat`: хардкод `HellDownloader` и имени zip.
-- `yt-dlp` (2026.12.12) поддерживает нужные платформы: `youtube` (+ Shorts), `twitch:clips/vod/stream`,
-  `vk` — проверено `--list-extractors` (1756 экстракторов). `ffmpeg` 9.0.2 и Node.js есть на машине.
+- `node scripts/sync-config.js --check` — up to date (MediaBolt v1.3.2.1, host `com.mediabolt.downloader`, extId `klkffadehoddnkilmnbbmdkadmhnojgc`).
+- `node --test` — 7/7 (drift, версия, идентичность/ключ, host/repo, отсутствие остатков upstream и вебхуков, `node --check` всех JS, темы).
+- `node scripts/package.js` — `MediaBolt_Setup.zip` (142 КБ) собран, состав проверен (extension/* включая themes.css/config.js, native_host/* включая config.js).
+- Визуально (Chrome headless, локальный preview на реальных `content.css` + `themes.css`): все 5 тем отрисованы корректно
+  (скриншот `%TEMP%\opencode\mb_theme_preview\themes.png`), включая попап настроек и селектор темы; Plastic — светлый глянцевый, Construction — жёлто-чёрная «стройка».
+- НЕ проверено вживую: загрузка расширения в Chrome, `register.js` (не запускался, чтобы не менять реестр без явного согласия),
+  скачивание с Twitch/VK, реальный live-эфир, автообновление с нашего repo.
 
 ## Следующие шаги (по приоритету)
-1. Пользователь выбирает вектор (A / B / C / комбинация), бренд, язык UI, судьбу feedback, тестовые ссылки.
-2. Этап 0 «Фундамент»: конфиг форка, своя идентичность (ключ/ID/хост/каталоги/бренд), один источник версии,
-   свой автоапдейтер (без ArkadyYum), вырезать feedback, CI + тесты, README форка.
-3. Выбранный вектор фич (рекомендация: B «Twitch/VK/Shorts», затем A «попап + очередь»).
+1. Закоммитить и запушить в `origin/main`; поставить тег `v1.3.2.1` (запустит release workflow → `MediaBolt_Setup.zip` в GitHub Releases).
+2. Установка для проверки: `node native_host/register.js` → `chrome://extensions` → Load unpacked `C:\Users\Public\MediaBolt\extension`
+   → проверить `Shift+F8`, темы, YouTube Shorts, Twitch (клип/VOD/live), VK. (Нужно явное согласие на register.js — он пишет в HKCU реестр и `C:\Users\Public\MediaBolt`.)
+3. Smoke на реальных ссылках; фиксы по результатам.
+4. Дальше: RU-локализация панели, затем вектор A (попап + очередь + плейлисты).
 
 ## Открытые вопросы
-- Вектор переделок?
-- Бренд/имя продукта: оставляем HellDownloader или свой?
-- RU-локализация сразу или потом?
-- Feedback: вырезать полностью или opt-in?
-- Эталонные ссылки Twitch/VK для smoke-тестов?
+- Утверждаем бренд MediaBolt? Переименовывать ли GitHub-репозиторий в MediaBolt?
+- RU-локализация сейчас или после очереди?
+- Эталонные ссылки Twitch (клип, VOD, live-канал) и VK (обычное + приватное видео) для smoke-тестов.
+- Можно ли запустить `node native_host/register.js` (запись в HKCU и `C:\Users\Public\MediaBolt`) для проверки в браузере?

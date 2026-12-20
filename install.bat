@@ -1,15 +1,15 @@
 @echo off
 setlocal EnableDelayedExpansion
 cd /d "%~dp0"
-title HellDownloader - Automatic Installer
+title MediaBolt - Automatic Installer
 
 echo ============================================================
-echo   HellDownloader - Automatic Installer for Windows 10/11
+echo   MediaBolt - Automatic Installer for Windows 10/11
 echo ============================================================
 echo.
 
-set "PUB_DIR=%PUBLIC%\HellDownloader"
-if "%PUBLIC%"=="" set "PUB_DIR=C:\Users\Public\HellDownloader"
+set "PUB_DIR=%PUBLIC%\MediaBolt"
+if "%PUBLIC%"=="" set "PUB_DIR=C:\Users\Public\MediaBolt"
 if not "%HD_TEST_PUB_DIR%"=="" set "PUB_DIR=%HD_TEST_PUB_DIR%"
 set "BIN_DIR=%PUB_DIR%\bin"
 if not exist "%BIN_DIR%" mkdir "%BIN_DIR%"

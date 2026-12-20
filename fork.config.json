@@ -1,0 +1,15 @@
+{
+  "brand": "MediaBolt",
+  "slug": "mediabolt",
+  "version": "1.3.2.1",
+  "upstreamVersion": "1.3.2",
+  "repo": "TheAndrSon/HellDownloader",
+  "updaterBranch": "main",
+  "hostName": "com.mediabolt.downloader",
+  "runtimeDir": "MediaBolt",
+  "privateDir": "MediaBolt",
+  "description": "MediaBolt — video & audio downloader with in-player panel for YouTube, Twitch, VK and 1800+ sites.",
+  "hotkeyTitle": "MediaBolt (Shift+F8)",
+  "themes": ["ember", "ocean", "violet", "plastic", "construction"],
+  "defaultTheme": "ember"
+}

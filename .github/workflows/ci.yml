@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Config drift check
+        run: node scripts/sync-config.js --check
+      - name: Tests
+        run: node --test
+      - name: Build setup archive
+        run: node scripts/package.js
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: MediaBolt_Setup
+          path: MediaBolt_Setup.zip
