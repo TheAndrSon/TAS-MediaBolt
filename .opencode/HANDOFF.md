@@ -38,7 +38,11 @@
   `%TEMP%\opencode\mb_theme_preview\e2e-youtube-construction.png` и `e2e-youtube-plastic.png`.
 - `node scripts/sync-config.js --check` — up to date (TAS MediaBolt v1.3.2.2, extId `klkffadehoddnkilmnbbmdkadmhnojgc`).
 - `node --test` — 7/7. `node scripts/package.js` — `TASMediaBolt_Setup.zip` (145 754 байт).
-- GitHub Actions (CI + Release) и релиз `v1.3.2.2` — см. `git log`/Releases (проверить после пуша).
+- GitHub Actions на `TheAndrSon/TAS-MediaBolt`: CI — success, Release `v1.3.2.2` — success, ассет `TASMediaBolt_Setup.zip` (145 882 байта):
+  https://github.com/TheAndrSon/TAS-MediaBolt/releases/tag/v1.3.2.2 (коммит `66add95`).
+  Установленный рантайм: `C:\Users\Public\TASMediaBolt`; хост зарегистрирован в HKCU (`com.tasmediabolt.downloader`);
+  расширение в Chrome нужно один раз загрузить вручную: `chrome://extensions` → Режим разработчика → Load unpacked →
+  `C:\Users\Public\TASMediaBolt\extension` (либо просто открыть `chrome://extensions` — если уже загружали старую папку, указать новую).
 
 ## НЕ проверено
 - Реальное скачивание с нажатием `Download` в браузере (открывается системный диалог «Сохранить как» — блокирует автоматизацию);
