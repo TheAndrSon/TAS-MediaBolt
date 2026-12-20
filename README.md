@@ -20,6 +20,9 @@
 - **Platforms:** YouTube & Shorts, Twitch (clips / VOD / live), VK Video (private/age-restricted via tab cookies), TikTok, Instagram, Rutube, Vimeo and ~1800 more yt-dlp sites.
 - **Structured file names:** `Uploader - Title [YYYY-MM-DD]_[1080p].mp4`, live recordings get `[LIVE]`.
 - **5 UI themes** (`⚙️ → Theme`): **Ember** (dark red — original look), **Ocean** (dark cyan/blue), **Violet** (violet/pink), **Plastic** (glossy light toy-plastic), **Construction** (concrete/steel + hazard yellow, stripes, stencil type).
+
+  ![MediaBolt themes: Ember, Ocean, Violet, Plastic, Construction](docs/themes-preview.png)
+
 - **Privacy:** no telemetry, no feedback webhooks/Telegram. Auto-update only from our repository; yt-dlp/FFmpeg update from their official sources.
 - **Chromium browsers on Windows 10/11 x64:** Chrome, Edge, Brave, Opera / Opera GX, Vivaldi, Yandex Browser.
 
